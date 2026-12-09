@@ -1260,7 +1260,7 @@ svg {
                     <p id="section-toc.1-1.6.2.3.2.3.1"><a href="#section-6.3.3" class="auto internal xref">6.3.3</a>.  <a href="#name-using-rfc9610-address-book-" class="internal xref">Using RFC9610 address book objects</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.4">
-                    <p id="section-toc.1-1.6.2.3.2.4.1"><a href="#section-6.3.4" class="auto internal xref">6.3.4</a>.  <a href="#name-calendar-events-tasks-and-g" class="internal xref">Calendar events, tasks and groups</a></p>
+                    <p id="section-toc.1-1.6.2.3.2.4.1"><a href="#section-6.3.4" class="auto internal xref">6.3.4</a>.  <a href="#name-calendar-events-and-tasks" class="internal xref">Calendar events and tasks</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.5">
                     <p id="section-toc.1-1.6.2.3.2.5.1"><a href="#section-6.3.5" class="auto internal xref">6.3.5</a>.  <a href="#name-calendar-collection-items" class="internal xref">Calendar Collection Items</a></p>
@@ -2805,12 +2805,12 @@ object referred to by this Principal ID is not itself given representation in th
 data.<a href="#section-6.3.3-11" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="calendar-events-tasks-and-groups">
+<div id="calendar-events-and-tasks">
 <section id="section-6.3.4">
-          <h4 id="name-calendar-events-tasks-and-g">
-<a href="#section-6.3.4" class="section-number selfRef">6.3.4. </a><a href="#name-calendar-events-tasks-and-g" class="section-name selfRef">Calendar events, tasks and groups</a>
+          <h4 id="name-calendar-events-and-tasks">
+<a href="#section-6.3.4" class="section-number selfRef">6.3.4. </a><a href="#name-calendar-events-and-tasks" class="section-name selfRef">Calendar events and tasks</a>
           </h4>
-<p id="section-6.3.4-1"><span>[<a href="#JSCalendar" class="cite xref">JSCalendar</a>]</span> is the basis for representing events, tasks and groups in JSON.
+<p id="section-6.3.4-1"><span>[<a href="#JSCalendar" class="cite xref">JSCalendar</a>]</span> is the basis for representing events and tasks in JSON.
 This section explains how to export individual events and tasks within an archive.
 JMAP for Calendars (<span>[<a href="#JMAPCalendars" class="cite xref">JMAPCalendars</a>]</span>)
 does provide some additional considerations when producing calendar data from a JMAP
@@ -2839,7 +2839,8 @@ multiple recurrences of the same underlying event.<a href="#section-6.3.4-5.1.1"
               <p id="section-6.3.4-5.3.1">The <code>sequence</code> value is optional in JSCalendar but <span class="bcp14">SHOULD</span> be included if available.<a href="#section-6.3.4-5.3.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-6.3.4-5.4">
-              <p id="section-6.3.4-5.4.1">The <code>@type</code> property for one of these items <span class="bcp14">MUST</span> be "Event", "Task" or "Group".<a href="#section-6.3.4-5.4.1" class="pilcrow">¶</a></p>
+              <p id="section-6.3.4-5.4.1">The <code>@type</code> property for one of these items <span class="bcp14">MUST</span> be "Event" or "Task".  JSCalendar
+Groups are out of scope; see <a href="#out-of-scope" class="auto internal xref">Section 6.3.8</a>.<a href="#section-6.3.4-5.4.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-6.3.4-5.5">
               <p id="section-6.3.4-5.5.1">Recurrence rules <span class="bcp14">SHOULD</span> be fully exported, unless it's clear from the use case

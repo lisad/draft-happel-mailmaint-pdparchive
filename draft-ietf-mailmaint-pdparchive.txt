@@ -102,7 +102,7 @@ Table of Contents
        6.3.1.  Email
        6.3.2.  Contacts
        6.3.3.  Using RFC9610 address book objects
-       6.3.4.  Calendar events, tasks and groups
+       6.3.4.  Calendar events and tasks
        6.3.5.  Calendar Collection Items
        6.3.6.  Notes
        6.3.7.  Attachments
@@ -1581,14 +1581,14 @@ Table of Contents
 
    See also Section 8 on trusting sharing information in exported data.
 
-6.3.4.  Calendar events, tasks and groups
+6.3.4.  Calendar events and tasks
 
-   [JSCalendar] is the basis for representing events, tasks and groups
-   in JSON.  This section explains how to export individual events and
-   tasks within an archive.  JMAP for Calendars ([JMAPCalendars]) does
-   provide some additional considerations when producing calendar data
-   from a JMAP system or to be consumed by a JMAP system, so it is also
-   a normative reference.
+   [JSCalendar] is the basis for representing events and tasks in JSON.
+   This section explains how to export individual events and tasks
+   within an archive.  JMAP for Calendars ([JMAPCalendars]) does provide
+   some additional considerations when producing calendar data from a
+   JMAP system or to be consumed by a JMAP system, so it is also a
+   normative reference.
 
    Note on [CalDAV] compatibility: Although CalDAV servers are fairly
    common, they support the older VEVENT and VTODO syntax.  This
@@ -1619,8 +1619,8 @@ Table of Contents
    *  The sequence value is optional in JSCalendar but SHOULD be
       included if available.
 
-   *  The @type property for one of these items MUST be "Event", "Task"
-      or "Group".
+   *  The @type property for one of these items MUST be "Event" or
+      "Task".  JSCalendar Groups are out of scope; see Section 6.3.8.
 
    *  Recurrence rules SHOULD be fully exported, unless it's clear from
       the use case or user request that the destination for the data
