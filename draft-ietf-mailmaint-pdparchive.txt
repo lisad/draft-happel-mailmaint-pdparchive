@@ -5,10 +5,10 @@
 mailmaint                                                   H. J. Happel
 Internet-Draft                                                   audriga
 Intended status: Standards Track                            L. Dusseault
-Expires: 1 May 2027                             Data Transfer Initiative
+Expires: 12 June 2027                           Data Transfer Initiative
                                                              A. Melnikov
                                                                Isode Ltd
-                                                         28 October 2026
+                                                         9 December 2026
 
 
                    Personal Data Portability Archive
@@ -53,7 +53,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 1 May 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 
@@ -902,6 +902,10 @@ Table of Contents
    +==================+=============+============+=====================+
    | Attribute Name   |     Type    | Mandatory? | Comment             |
    +==================+=============+============+=====================+
+   | name             |    string   | Yes        | Folder name shown   |
+   |                  |             |            | to users; see       |
+   |                  |             |            | Section 6.5.2       |
+   +------------------+-------------+------------+---------------------+
    | allowed_keywords |   array of  | No         | PERMANENTFLAGS      |
    |                  |   strings   |            | minus "\*" [IMAP4]  |
    |                  |    (IMAP    |            |                     |
@@ -910,8 +914,8 @@ Table of Contents
    | uid              |    string   | SHOULD*    | Use OBJECTID from   |
    |                  |             |            | [RFC8474]           |
    +------------------+-------------+------------+---------------------+
-   | last_uid         | unsigned 32 | Yes        | Last UID assigned   |
-   |                  | bit integer |            | in the folder.  It  |
+   | last_uid         | unsigned 32 | Email      | Last UID assigned   |
+   |                  | bit integer | folders    | in the folder.  It  |
    |                  |             |            | is UIDNEXT value    |
    |                  |             |            | minus 1 [IMAP4]     |
    +------------------+-------------+------------+---------------------+
@@ -920,11 +924,11 @@ Table of Contents
    |                  |             |            | \Recent flag        |
    |                  |             |            | [IMAP4]             |
    +------------------+-------------+------------+---------------------+
-   | uidvalidity      | unsigned 32 | Yes        | UIDVALIDITY value   |
-   |                  | bit integer |            | [IMAP4]             |
+   | uidvalidity      | unsigned 32 | Email      | UIDVALIDITY value   |
+   |                  | bit integer | folders    | [IMAP4]             |
    +------------------+-------------+------------+---------------------+
-   | is_subscribed    |   boolean   | Yes        | Is the folder       |
-   |                  |             |            | returned by IMAP    |
+   | is_subscribed    |   boolean   | Email      | Is the folder       |
+   |                  |             | folders    | returned by IMAP    |
    |                  |             |            | LSUB?  [IMAP4]      |
    +------------------+-------------+------------+---------------------+
    | deleted_at       |    string   | No         | Folder has been     |
@@ -972,12 +976,16 @@ Table of Contents
    |                  |             |            | UTF-8 text          |
    +------------------+-------------+------------+---------------------+
    | removed          |   array of  | No         | List of messages    |
-   |                  | unsigned 32 |            | (UIDs) removed      |
-   |                  |     bit     |            | since the last      |
-   |                  |   integers  |            | export              |
+   |                  |   strings   |            | (UIDs) removed      |
+   |                  |             |            | since the last      |
+   |                  |             |            | export              |
    +------------------+-------------+------------+---------------------+
 
                                   Table 2
+
+   Fields marked "Email folders" are REQUIRED in folders that hold
+   email.  Folders of tasks or notes can leave them out, which is why
+   the schema below requires only name and items.
 
    The uid for a folder SHOULD be present.  For IMAP folders, this
    SHOULD be the OBJECTID defined by [RFC8474].
@@ -3201,9 +3209,9 @@ Table of Contents
    [JMAPCalendars]
               Jenkins, N. and M. Douglass, "JSON Meta Application
               Protocol (JMAP) for Calendars", Work in Progress,
-              Internet-Draft, draft-ietf-jmap-calendars-33, 13 October
+              Internet-Draft, draft-ietf-jmap-calendars-36, 1 December
               2026, <https://datatracker.ietf.org/doc/html/draft-ietf-
-              jmap-calendars-33>.
+              jmap-calendars-36>.
 
    [JSCalendar]
               Jenkins, N. and R. Stepanek, "JSCalendar: A JSON

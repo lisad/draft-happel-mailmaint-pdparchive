@@ -11,7 +11,7 @@
 <meta content="
        This document proposes the Personal Data Portability Archive format (PDPA), suitable for import/export, backup/restore, and data transfer scenarios for personal data. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="email" name="keyword">
 <meta content="calendaring" name="keyword">
 <meta content="archive" name="keyword">
@@ -19,19 +19,19 @@
 <meta content="portability" name="keyword">
 <meta content="draft-ietf-mailmaint-pdparchive-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-mailmaint-pdparchive.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1032,7 +1032,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1047,11 +1047,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">PDPArchive</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Happel, et al.</td>
-<td class="center">Expires 1 May 2027</td>
+<td class="center">Expires 12 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1064,12 +1064,12 @@ svg {
 <dd class="internet-draft">draft-ietf-mailmaint-pdparchive-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-28" class="published">28 October 2026</time>
+<time datetime="2026-12-09" class="published">9 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-01">1 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-12">12 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1127,7 +1127,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 1 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 12 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -2058,6 +2058,13 @@ which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a>
             </thead>
             <tbody>
               <tr>
+                <td class="text-left" rowspan="1" colspan="1">name</td>
+                <td class="text-center" rowspan="1" colspan="1">string</td>
+                <td class="text-left" rowspan="1" colspan="1">Yes</td>
+                <td class="text-left" rowspan="1" colspan="1">Folder name shown to users; see <a href="#synchronizing-mailbox-folders" class="auto internal xref">Section 6.5.2</a>
+</td>
+              </tr>
+              <tr>
                 <td class="text-left" rowspan="1" colspan="1">allowed_keywords</td>
                 <td class="text-center" rowspan="1" colspan="1">array of strings (IMAP keywords)</td>
                 <td class="text-left" rowspan="1" colspan="1">No</td>
@@ -2075,7 +2082,7 @@ which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">last_uid</td>
                 <td class="text-center" rowspan="1" colspan="1">unsigned 32 bit integer</td>
-                <td class="text-left" rowspan="1" colspan="1">Yes</td>
+                <td class="text-left" rowspan="1" colspan="1">Email folders</td>
                 <td class="text-left" rowspan="1" colspan="1">Last UID assigned in the folder. It is UIDNEXT value minus 1 <span>[<a href="#IMAP4" class="cite xref">IMAP4</a>]</span>
 </td>
               </tr>
@@ -2089,14 +2096,14 @@ which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">uidvalidity</td>
                 <td class="text-center" rowspan="1" colspan="1">unsigned 32 bit integer</td>
-                <td class="text-left" rowspan="1" colspan="1">Yes</td>
+                <td class="text-left" rowspan="1" colspan="1">Email folders</td>
                 <td class="text-left" rowspan="1" colspan="1">UIDVALIDITY value <span>[<a href="#IMAP4" class="cite xref">IMAP4</a>]</span>
 </td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">is_subscribed</td>
                 <td class="text-center" rowspan="1" colspan="1">boolean</td>
-                <td class="text-left" rowspan="1" colspan="1">Yes</td>
+                <td class="text-left" rowspan="1" colspan="1">Email folders</td>
                 <td class="text-left" rowspan="1" colspan="1">Is the folder returned by IMAP LSUB? <span>[<a href="#IMAP4" class="cite xref">IMAP4</a>]</span>
 </td>
               </tr>
@@ -2152,23 +2159,26 @@ which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">removed</td>
-                <td class="text-center" rowspan="1" colspan="1">array of unsigned 32 bit integers</td>
+                <td class="text-center" rowspan="1" colspan="1">array of strings</td>
                 <td class="text-left" rowspan="1" colspan="1">No</td>
                 <td class="text-left" rowspan="1" colspan="1">List of messages (UIDs) removed since the last export</td>
               </tr>
             </tbody>
           </table>
-<p id="section-6.3.1-4">The uid for a folder <span class="bcp14">SHOULD</span> be present.  For IMAP folders, this <span class="bcp14">SHOULD</span> be the OBJECTID defined by <span>[<a href="#RFC8474" class="cite xref">RFC8474</a>]</span>.<a href="#section-6.3.1-4" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-5">In an incremental update, a folder can both have items added/removed and be deleted in the time
+<p id="section-6.3.1-4">Fields marked "Email folders" are <span class="bcp14">REQUIRED</span> in folders that hold email.  Folders of
+tasks or notes can leave them out, which is why the schema below requires only
+name and items.<a href="#section-6.3.1-4" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-5">The uid for a folder <span class="bcp14">SHOULD</span> be present.  For IMAP folders, this <span class="bcp14">SHOULD</span> be the OBJECTID defined by <span>[<a href="#RFC8474" class="cite xref">RFC8474</a>]</span>.<a href="#section-6.3.1-5" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-6">In an incremental update, a folder can both have items added/removed and be deleted in the time
 period elapsed, so it could have removed messages and flags as well as be a tombstone.
-A full archive or snapshot <span class="bcp14">SHOULD NOT</span> include deleted folders with the deleted_at value.<a href="#section-6.3.1-5" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-6">The folder.json format can be defined generally as follows.  Note that this
+A full archive or snapshot <span class="bcp14">SHOULD NOT</span> include deleted folders with the deleted_at value.<a href="#section-6.3.1-6" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-7">The folder.json format can be defined generally as follows.  Note that this
 covers folders containing tasks, notes or emails, so the fields that
 are specific to IMAP folders are not required.  The folder.json format is NOT
-used for calendars or address books, which already have their own JSON format defined.<a href="#section-6.3.1-6" class="pilcrow">¶</a></p>
+used for calendars or address books, which already have their own JSON format defined.<a href="#section-6.3.1-7" class="pilcrow">¶</a></p>
 <span id="name-general-json-schema-for-fol"></span><div id="folder-schema">
 <figure id="figure-3">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-7.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.1-8.1">
 <pre>
 {
   "$id": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2310,10 +2320,10 @@ used for calendars or address books, which already have their own JSON format de
 <a href="#name-general-json-schema-for-fol" class="selfRef">General JSON Schema for folder.json</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.1-8">Example of folder.json (full export):<a href="#section-6.3.1-8" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-9">Example of folder.json (full export):<a href="#section-6.3.1-9" class="pilcrow">¶</a></p>
 <span id="name-a-basic-folderjson-example"></span><div id="example1">
 <figure id="figure-4">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-9.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.1-10.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2353,15 +2363,15 @@ used for calendars or address books, which already have their own JSON format de
 <a href="#name-a-basic-folderjson-example" class="selfRef">A basic folder.json example</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.1-10">UIDs <span class="bcp14">SHOULD</span> always be strings.  This allows systems with UIDs that are not
+<p id="section-6.3.1-11">UIDs <span class="bcp14">SHOULD</span> always be strings.  This allows systems with UIDs that are not
 integers to export and synchronize data reliably.  IMAP UIDs can always be
-converted back to integers.<a href="#section-6.3.1-10" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-11">Example of folder.json that shows incremental changes from the previous export shown above.
+converted back to integers.<a href="#section-6.3.1-11" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-12">Example of folder.json that shows incremental changes from the previous export shown above.
 In this example 2 messages with UIDs 3 and 15 were removed. Message with UID 1 has updated
-flags. Several new messages were added, some of them are with flags set.<a href="#section-6.3.1-11" class="pilcrow">¶</a></p>
+flags. Several new messages were added, some of them are with flags set.<a href="#section-6.3.1-12" class="pilcrow">¶</a></p>
 <span id="name-a-folderjson-example-with-i"></span><div id="example2">
 <figure id="figure-5">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-12.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.1-13.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2410,11 +2420,11 @@ flags. Several new messages were added, some of them are with flags set.<a href=
 <a href="#name-a-folderjson-example-with-i" class="selfRef">A folder.json example with incremental changes</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.1-13">Finally, to show an example containing no IMAP content but also meets schema
-requirements:<a href="#section-6.3.1-13" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-14">Finally, to show an example containing no IMAP content but also meets schema
+requirements:<a href="#section-6.3.1-14" class="pilcrow">¶</a></p>
 <span id="name-a-folderjson-example-with-in"></span><div id="example-folder-tasks">
 <figure id="figure-6">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-14.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.1-15.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -4386,7 +4396,7 @@ Web pages may lead to large amounts of traffic that need management.<a href="#se
 <dd class="break"></dd>
 <dt id="JMAPCalendars">[JMAPCalendars]</dt>
         <dd>
-<span class="refAuthor">Jenkins, N.</span> and <span class="refAuthor">M. Douglass</span>, <span class="refTitle">"JSON Meta Application Protocol (JMAP) for Calendars"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-jmap-calendars-33</span>, <time datetime="2026-10-13" class="refDate">13 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-jmap-calendars-33">https://datatracker.ietf.org/doc/html/draft-ietf-jmap-calendars-33</a>&gt;</span>. </dd>
+<span class="refAuthor">Jenkins, N.</span> and <span class="refAuthor">M. Douglass</span>, <span class="refTitle">"JSON Meta Application Protocol (JMAP) for Calendars"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-jmap-calendars-36</span>, <time datetime="2026-12-01" class="refDate">1 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-jmap-calendars-36">https://datatracker.ietf.org/doc/html/draft-ietf-jmap-calendars-36</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="JSCalendar">[JSCalendar]</dt>
         <dd>
