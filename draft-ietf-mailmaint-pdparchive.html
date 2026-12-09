@@ -2169,16 +2169,73 @@ which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a>
 tasks or notes can leave them out, which is why the schema below requires only
 name and items.<a href="#section-6.3.1-4" class="pilcrow">¶</a></p>
 <p id="section-6.3.1-5">The uid for a folder <span class="bcp14">SHOULD</span> be present.  For IMAP folders, this <span class="bcp14">SHOULD</span> be the OBJECTID defined by <span>[<a href="#RFC8474" class="cite xref">RFC8474</a>]</span>.<a href="#section-6.3.1-5" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-6">In an incremental update, a folder can both have items added/removed and be deleted in the time
+<p id="section-6.3.1-6">Each entry in "items" describes one message file in the folder:<a href="#section-6.3.1-6" class="pilcrow">¶</a></p>
+<table class="center" id="table-3">
+            <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
+<thead>
+              <tr>
+                <th class="text-left" rowspan="1" colspan="1">Attribute Name</th>
+                <th class="text-center" rowspan="1" colspan="1">Type</th>
+                <th class="text-left" rowspan="1" colspan="1">Mandatory?</th>
+                <th class="text-left" rowspan="1" colspan="1">Comment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">uid</td>
+                <td class="text-center" rowspan="1" colspan="1">string</td>
+                <td class="text-left" rowspan="1" colspan="1">Yes</td>
+                <td class="text-left" rowspan="1" colspan="1">UID of the message in this folder</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">filename</td>
+                <td class="text-center" rowspan="1" colspan="1">string</td>
+                <td class="text-left" rowspan="1" colspan="1">Yes</td>
+                <td class="text-left" rowspan="1" colspan="1">Name of the message file in this folder's directory</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">flags</td>
+                <td class="text-center" rowspan="1" colspan="1">array of strings</td>
+                <td class="text-left" rowspan="1" colspan="1">No</td>
+                <td class="text-left" rowspan="1" colspan="1">IMAP flags and keywords <span>[<a href="#IMAP4" class="cite xref">IMAP4</a>]</span>
+</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">received_at</td>
+                <td class="text-center" rowspan="1" colspan="1">string (timestamp)</td>
+                <td class="text-left" rowspan="1" colspan="1">No</td>
+                <td class="text-left" rowspan="1" colspan="1">When the message arrived in the account: IMAP INTERNALDATE <span>[<a href="#IMAP4" class="cite xref">IMAP4</a>]</span> or JMAP receivedAt <span>[<a href="#JMAP" class="cite xref">JMAP</a>]</span>, in UTC</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">email_id</td>
+                <td class="text-center" rowspan="1" colspan="1">string</td>
+                <td class="text-left" rowspan="1" colspan="1">No</td>
+                <td class="text-left" rowspan="1" colspan="1">EMAILID <span>[<a href="#RFC8474" class="cite xref">RFC8474</a>]</span> or JMAP Email id <span>[<a href="#JMAP" class="cite xref">JMAP</a>]</span>
+</td>
+              </tr>
+            </tbody>
+          </table>
+<p id="section-6.3.1-8">Exporters <span class="bcp14">SHOULD</span> include received_at when the source system records it.  The
+Date header field of the message is not a substitute: the sender sets it, and it
+can be wrong or forged.  Clients sort and search by the received date, so losing
+it changes how an account looks after a move.<a href="#section-6.3.1-8" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-9">Exporters <span class="bcp14">SHOULD</span> include email_id when the source system assigns one.  Items with
+the same email_id in the same archive are copies of one message, whether in one
+folder or several.  An importer that can keep one message in several folders
+<span class="bcp14">SHOULD</span> import it once and place it in each of them.  When email_id is absent, an
+importer <span class="bcp14">MAY</span> treat byte-identical files as one message, but that is a guess:
+two distinct messages can be byte-identical, and copies of one message can differ
+if the server changed header fields when delivering the second copy.<a href="#section-6.3.1-9" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-10">In an incremental update, a folder can both have items added/removed and be deleted in the time
 period elapsed, so it could have removed messages and flags as well as be a tombstone.
-A full archive or snapshot <span class="bcp14">SHOULD NOT</span> include deleted folders with the deleted_at value.<a href="#section-6.3.1-6" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-7">The folder.json format can be defined generally as follows.  Note that this
+A full archive or snapshot <span class="bcp14">SHOULD NOT</span> include deleted folders with the deleted_at value.<a href="#section-6.3.1-10" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-11">The folder.json format can be defined generally as follows.  Note that this
 covers folders containing tasks, notes or emails, so the fields that
 are specific to IMAP folders are not required.  The folder.json format is NOT
-used for calendars or address books, which already have their own JSON format defined.<a href="#section-6.3.1-7" class="pilcrow">¶</a></p>
+used for calendars or address books, which already have their own JSON format defined.<a href="#section-6.3.1-11" class="pilcrow">¶</a></p>
 <span id="name-general-json-schema-for-fol"></span><div id="folder-schema">
 <figure id="figure-3">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-8.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.1-12.1">
 <pre>
 {
   "$id": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2293,6 +2350,15 @@ used for calendars or address books, which already have their own JSON format de
             "items": {
               "type": "string"
             }
+          },
+          "received_at": {
+            "description": "When the message arrived in the account (IMAP INTERNALDATE or JMAP receivedAt), in UTC",
+            "type": "string",
+            "format": "date-time"
+          },
+          "email_id": {
+            "description": "EMAILID (RFC 8474) or JMAP Email id; items with the same email_id are copies of one message",
+            "type": "string"
           }
         }
       }
@@ -2320,10 +2386,10 @@ used for calendars or address books, which already have their own JSON format de
 <a href="#name-general-json-schema-for-fol" class="selfRef">General JSON Schema for folder.json</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.1-9">Example of folder.json (full export):<a href="#section-6.3.1-9" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-13">Example of folder.json (full export):<a href="#section-6.3.1-13" class="pilcrow">¶</a></p>
 <span id="name-a-basic-folderjson-example"></span><div id="example1">
 <figure id="figure-4">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-10.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.1-14.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2343,17 +2409,23 @@ used for calendars or address books, which already have their own JSON format de
     {
       "uid": "1",
       "filename": "msg-1.eml",
-      "flags": ["$seen"]
+      "flags": ["$seen"],
+      "received_at": "2025-11-03T08:14:02Z",
+      "email_id": "M5a1f0c9e7d2b"
     },
     {
       "uid": "3",
       "filename": "msg-3.eml",
-      "flags": ["$seen", "$flagged"]
+      "flags": ["$seen", "$flagged"],
+      "received_at": "2025-11-03T09:40:51Z",
+      "email_id": "M8c33e1d04af7"
     },
     {
       "uid": "15",
       "filename": "imported-ABC.eml",
-      "flags": ["$answered", "$forwarded"]
+      "flags": ["$answered", "$forwarded"],
+      "received_at": "2025-11-04T17:02:10Z",
+      "email_id": "M02b9e64c5d18"
     }
   ]
 }
@@ -2363,15 +2435,15 @@ used for calendars or address books, which already have their own JSON format de
 <a href="#name-a-basic-folderjson-example" class="selfRef">A basic folder.json example</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.1-11">UIDs <span class="bcp14">SHOULD</span> always be strings.  This allows systems with UIDs that are not
+<p id="section-6.3.1-15">UIDs <span class="bcp14">SHOULD</span> always be strings.  This allows systems with UIDs that are not
 integers to export and synchronize data reliably.  IMAP UIDs can always be
-converted back to integers.<a href="#section-6.3.1-11" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-12">Example of folder.json that shows incremental changes from the previous export shown above.
+converted back to integers.<a href="#section-6.3.1-15" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-16">Example of folder.json that shows incremental changes from the previous export shown above.
 In this example 2 messages with UIDs 3 and 15 were removed. Message with UID 1 has updated
-flags. Several new messages were added, some of them are with flags set.<a href="#section-6.3.1-12" class="pilcrow">¶</a></p>
+flags. Several new messages were added, some of them are with flags set.<a href="#section-6.3.1-16" class="pilcrow">¶</a></p>
 <span id="name-a-folderjson-example-with-i"></span><div id="example2">
 <figure id="figure-5">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-13.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.1-17.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2420,11 +2492,11 @@ flags. Several new messages were added, some of them are with flags set.<a href=
 <a href="#name-a-folderjson-example-with-i" class="selfRef">A folder.json example with incremental changes</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.1-14">Finally, to show an example containing no IMAP content but also meets schema
-requirements:<a href="#section-6.3.1-14" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-18">Finally, to show an example containing no IMAP content but also meets schema
+requirements:<a href="#section-6.3.1-18" class="pilcrow">¶</a></p>
 <span id="name-a-folderjson-example-with-in"></span><div id="example-folder-tasks">
 <figure id="figure-6">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-15.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.1-19.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
