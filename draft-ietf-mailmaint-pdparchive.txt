@@ -1074,6 +1074,12 @@ Table of Contents
 
   "type": "object",
   "required": ["name", "items"],
+  "$comment": "dependentRequired: Email folders MUST have last_uid, uidvalidity and is_subscribed",
+  "dependentRequired": {
+    "last_uid": ["uidvalidity", "is_subscribed"],
+    "uidvalidity": ["last_uid", "is_subscribed"],
+    "is_subscribed": ["last_uid", "uidvalidity"]
+  },
   "properties": {
     "name": {
       "type": "string"
