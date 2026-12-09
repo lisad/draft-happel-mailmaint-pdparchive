@@ -522,10 +522,10 @@ which has the following fields:
 | name | string | Yes | Folder name shown to users; see {{synchronizing-mailbox-folders}} |
 | allowed_keywords | array of strings (IMAP keywords) | No |PERMANENTFLAGS minus "\\*" {{IMAP4}}
 | uid | string | SHOULD* | Use OBJECTID from {{RFC8474}}
-| last_uid | unsigned 32 bit integer | Email folders | Last UID assigned in the folder. It is UIDNEXT value minus 1 {{IMAP4}}|
+| last_uid | unsigned 32 bit integer | IMAP folders | Last UID assigned in the folder. It is UIDNEXT value minus 1 {{IMAP4}}|
 | recent_uid | unsigned 32 bit integer | No | Lowest UID of a message with the \Recent flag {{IMAP4}}|
-| uidvalidity | unsigned 32 bit integer | Email folders | UIDVALIDITY value {{IMAP4}}|
-| is_subscribed | boolean | Email folders | Is the folder returned by IMAP LSUB? {{IMAP4}} |
+| uidvalidity | unsigned 32 bit integer | IMAP folders | UIDVALIDITY value {{IMAP4}}|
+| is_subscribed | boolean | No | Is the folder subscribed? IMAP LSUB {{IMAP4}} or JMAP isSubscribed {{JMAP}} |
 | deleted_at | string (timestamp) or null | No | Folder has been DELETED - this is a tombstone |
 | myrights | string | No |See Section 3.5 of {{RFC4314}}. For example "rwiptsldaex"|
 | highest_modseq | unsigned 64 bit integer | No |HIGHESTMODSEQ value {{RFC7162}}|
@@ -536,9 +536,14 @@ which has the following fields:
 | comment | string | No |Can include information about partial export or filter used in human readable UTF-8 text|
 | removed | array of strings | No |List of messages (UIDs) removed since the last export |
 
-Fields marked "Email folders" are REQUIRED in folders that hold email.  Folders of
-tasks or notes can leave them out, which is why the schema below requires only
-name and items.
+A folder exported from an IMAP server SHOULD include the fields marked "IMAP
+folders".  The schema does not depend on what kind of folder it is: a folder can
+mix mail, tasks and notes, and messages can come from a source that has no IMAP
+UIDs.  Instead, the IMAP UID fields go together.  A folder that has uidvalidity
+MUST have last_uid, and the reverse.  A folder that has recent_uid or
+highest_modseq MUST have uidvalidity, since those values mean nothing without it.
+A folder without IMAP UIDs leaves all of them out, which is why the schema below
+requires only name and items.
 
 The uid for a folder SHOULD be present.  For IMAP folders, this SHOULD be the OBJECTID defined by {{RFC8474}}.
 
