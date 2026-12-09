@@ -26,6 +26,12 @@
 
   "type": "object",
   "required": ["name", "items"],
+  "$comment": "dependentRequired: Email folders MUST have last_uid, uidvalidity and is_subscribed",
+  "dependentRequired": {
+    "last_uid": ["uidvalidity", "is_subscribed"],
+    "uidvalidity": ["last_uid", "is_subscribed"],
+    "is_subscribed": ["last_uid", "uidvalidity"]
+  },
   "properties": {
     "name": {
       "type": "string"
@@ -111,6 +117,15 @@
             "items": {
               "type": "string"
             }
+          },
+          "received_at": {
+            "description": "When the message arrived in the account (IMAP INTERNALDATE or JMAP receivedAt), in UTC",
+            "type": "string",
+            "format": "date-time"
+          },
+          "email_id": {
+            "description": "EMAILID (RFC 8474) or JMAP Email id; items with the same email_id are copies of one message",
+            "type": "string"
           }
         }
       }
