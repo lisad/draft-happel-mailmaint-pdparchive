@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T07:10:33.927231+00:00",
+  "timestamp": "2026-12-10T13:22:55.560497+00:00",
   "repo": "lisad/draft-happel-mailmaint-pdparchive",
   "labels": [
     {
@@ -961,76 +961,188 @@
       "id": "PR_kwDOQr7OuM8AAAABRvR2aA",
       "title": "Adds optional received_at and email_id to folder.json items",
       "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/32",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "jcoffey-dev",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "Items 3 and 4 from my mailmaint message of 13 November, with Naren's EMAILID suggestion for item 4.\n\n- received_at: the IMAP INTERNALDATE / JMAP receivedAt, in UTC. It's lost today, so mail sorts and searches by the wrong date after a move.\n- email_id: the RFC 8474 EMAILID. Items with the same email_id are copies of one message, so an importer can keep a message in two folders as one message. Byte-identity stays as the fallback, as a MAY.\n- A small table for the item fields (uid, filename, flags were only in the schema), the schema change, and values in examples/folder.json.\n\nI used snake_case to match the other folder.json fields. The two fields are independent, so happy to split this if you only want one.\n",
       "createdAt": "2026-11-25T04:51:40Z",
-      "updatedAt": "2026-11-25T04:51:40Z",
+      "updatedAt": "2026-12-09T16:12:48Z",
       "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "baseRefName": "main",
       "baseRefOid": "5fec89dbc080ab76a1aec8d3016166d6086c6d58",
       "headRepository": "jcoffey-dev/draft-happel-mailmaint-pdparchive",
       "headRefName": "folder-item-received-at-email-id",
       "headRefOid": "23ccafa62ab692dd9d1e95c0c75a7d9ceef189ae",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-09T16:10:25Z",
+      "mergedAt": "2026-12-09T16:10:25Z",
+      "mergedBy": "lisad",
+      "mergeCommit": {
+        "oid": "bdd0b119f8277a9f7075cbd64a2a3e3b88af3ced"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABdWE6vw",
+          "commit": {
+            "abbreviatedOid": "23ccafa"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-09T16:09:37Z",
+          "updatedAt": "2026-12-09T16:09:37Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 33,
       "id": "PR_kwDOQr7OuM8AAAABRvR4gA",
       "title": "Drops \"Group\" from the allowed JSCalendar @type values",
       "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/33",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "jcoffey-dev",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "The calendar section allows @type \"Group\", and Out of Scope says JSCalendar Groups aren't part of the format. This keeps Out of Scope as the rule. If you'd rather allow Groups, the fix goes the other way, and I can change it.\n",
       "createdAt": "2026-11-25T04:51:44Z",
-      "updatedAt": "2026-11-25T04:51:44Z",
+      "updatedAt": "2026-12-09T16:12:48Z",
       "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "baseRefName": "main",
       "baseRefOid": "5fec89dbc080ab76a1aec8d3016166d6086c6d58",
       "headRepository": "jcoffey-dev/draft-happel-mailmaint-pdparchive",
       "headRefName": "jscalendar-groups-out-of-scope",
       "headRefOid": "be5288f7947f4154ef2b614e1f0a9930f1ab849d",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-09T16:08:20Z",
+      "mergedAt": "2026-12-09T16:08:20Z",
+      "mergedBy": "lisad",
+      "mergeCommit": {
+        "oid": "f5d311383d86101529590bf64e986f93a6591b36"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABdWB8Og",
+          "commit": {
+            "abbreviatedOid": "be5288f"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-09T16:07:15Z",
+          "updatedAt": "2026-12-09T16:07:15Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 34,
       "id": "PR_kwDOQr7OuM8AAAABRvR6KQ",
       "title": "Makes the folder.json table match the folder schema",
       "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/34",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "jcoffey-dev",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "The table marks last_uid, uidvalidity and is_subscribed mandatory, but the schema requires only name and items, since folder.json also covers task and note folders. The table now says \"Email folders\" for those three, adds the missing name row, and types removed as strings like the schema. Not changed: the table still lacks the schema's modseqs and flags, and deleted_at says \"or null\" where the schema allows only a string. Left those for you.\n",
       "createdAt": "2026-11-25T04:51:46Z",
-      "updatedAt": "2026-11-25T04:51:46Z",
+      "updatedAt": "2026-12-09T16:12:48Z",
       "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "baseRefName": "main",
       "baseRefOid": "5fec89dbc080ab76a1aec8d3016166d6086c6d58",
       "headRepository": "jcoffey-dev/draft-happel-mailmaint-pdparchive",
       "headRefName": "folder-json-table-matches-schema",
       "headRefOid": "f88070026c68c94cf8b5674636cf6af2da2e93f0",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-09T16:01:51Z",
+      "mergedAt": "2026-12-09T16:01:51Z",
+      "mergedBy": "lisad",
+      "mergeCommit": {
+        "oid": "f106c095c26eb04b5c3b49db96d106b14c4f32a0"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABdV63iQ",
+          "commit": {
+            "abbreviatedOid": "f880700"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-09T16:01:39Z",
+          "updatedAt": "2026-12-09T16:01:39Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "id": "PR_kwDOQr7OuM8AAAABVf1O_g",
+      "title": "Adds dependent-required to schema for folder",
+      "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/35",
+      "state": "MERGED",
+      "author": "lisad",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "This was the best approach I could think of to mark these required if imap email included.  I hesitate to add a folder type, because I wouldn't want to forbid mixed folder types containing mail and contacts or tasks and notes.",
+      "createdAt": "2026-12-09T16:25:08Z",
+      "updatedAt": "2026-12-09T23:54:10Z",
+      "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
+      "baseRefName": "main",
+      "baseRefOid": "bdd0b119f8277a9f7075cbd64a2a3e3b88af3ced",
+      "headRepository": "lisad/draft-happel-mailmaint-pdparchive",
+      "headRefName": "nuanced-folder-reqts",
+      "headRefOid": "9a82fd4481c3a964bc538c280d24b6adb61652bb",
+      "closedAt": "2026-12-09T23:54:10Z",
+      "mergedAt": "2026-12-09T23:54:10Z",
+      "mergedBy": "lisad",
+      "mergeCommit": {
+        "oid": "3b0b8f30e5938188af899f772a86a1061f3944f0"
+      },
+      "comments": [
+        {
+          "author": "jcoffey-dev",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "I opened #36 with the fields I think belong in this: recent_uid and highest_modseq added, is_subscribed left out since JMAP folders have it too.",
+          "createdAt": "2026-12-09T23:39:17Z",
+          "updatedAt": "2026-12-09T23:39:17Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 36,
+      "id": "PR_kwDOQr7OuM8AAAABVmPSgA",
+      "title": "Ties the IMAP UID fields to uidvalidity instead of to each other",
+      "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/36",
+      "state": "MERGED",
+      "author": "jcoffey-dev",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Follows on from #35, as discussed on mailmaint.\n\nThe schema can't require fields \"for email folders\" because it doesn't know what kind of folder it is. This ties the IMAP UID state together instead:\n\n- uidvalidity and last_uid go together\n- recent_uid and highest_modseq need uidvalidity, since those values mean nothing without it\n- a folder without IMAP UIDs leaves them all out\n\nis_subscribed comes out of the group. JMAP has isSubscribed too, so a folder from a non-IMAP source can say whether it's subscribed without having to carry UIDs.\n\nThe text now says a folder exported from IMAP SHOULD include uidvalidity and last_uid, and states the same rules as the schema.\n\nAll 18 examples still validate.\n\n",
+      "createdAt": "2026-12-09T23:39:12Z",
+      "updatedAt": "2026-12-09T23:54:18Z",
+      "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
+      "baseRefName": "nuanced-folder-reqts",
+      "baseRefOid": "9a82fd4481c3a964bc538c280d24b6adb61652bb",
+      "headRepository": "jcoffey-dev/draft-happel-mailmaint-pdparchive",
+      "headRefName": "folder-imap-fields-depend-on-uidvalidity",
+      "headRefOid": "64fc4974aac944c2a483566d96e7571f505ac97b",
+      "closedAt": "2026-12-09T23:54:18Z",
+      "mergedAt": "2026-12-09T23:54:18Z",
+      "mergedBy": "lisad",
+      "mergeCommit": {
+        "oid": "707be83892eba573ed798721be8485278d0dbe2e"
+      },
       "comments": [],
       "reviews": []
     }
