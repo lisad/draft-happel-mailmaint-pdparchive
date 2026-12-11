@@ -8,7 +8,7 @@
     "name": "Jane's data export (2025-10-19)",
     "note": "Personal account export", 
     "timestamp": "2025-10-18T23:20:59Z",
-    "version": "PDPA v1.0",
+    "version": "draft-ietf-mailmaint-pdparchive-03",
     "generator": "PDPA exporter v0.9"
   },
   "dataset": {
