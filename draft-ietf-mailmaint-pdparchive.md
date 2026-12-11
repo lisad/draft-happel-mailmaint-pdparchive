@@ -347,6 +347,16 @@ PDPArchive in general consists of:
 - Subfolders mapping to actual collections of individual data items plus additional metadata files
 - Contents of top-level and sub-folders are individual data items
 
+The complete list of top-level folders with fixed names defined in this specification is
+
+- "mail"
+- "contacts"
+- "calendars"
+- "tasks"
+- "blob"
+- "notes"
+- "mixed"
+
 ## Archive metadata file
 
 The archive.json file consists of three main sections with metadata about the archive as exported, the dataset used, and the source of the data.
@@ -365,8 +375,8 @@ The archive.json file consists of three main sections with metadata about the ar
 | archive/note         | Note for human use and display (optional)                |
 | archive/legal        | Legal desclaimer (optional)   |
 | archive/timestamp    | Archive timestamp   |
-| archive/version      | PDPA spec version   |
-| archive/generator    | Archive generator   |
+| archive/version      | PDPA spec version e.g. "draft-ietf-mailmaint-pdparchive-03" or "RFCXXXXX"  |
+| archive/generator    | Archive generator: software library or service name and optional version  |
 | dataset/extent       | Extent of the archive (full, partial) |
 | dataset/description  | Human readable description, containing e.g. date, folder, size (optional) |
 | dataset/datatypes    | List of data types   |
@@ -374,6 +384,9 @@ The archive.json file consists of three main sections with metadata about the ar
 | dataset/timezone     | IANA tz identifier for the dataset |
 | datasource/service   | Information about the source service (id, url, ..) |
 | datasource/account   | Information about the source account (id, type, ...) |
+
+The value for `version` when this specification is finalized will be determined then and
+should be placed here by the RFC Editor.
 
 
 More formally:
@@ -505,23 +518,22 @@ Mail folder names are defined in {{RFC9051}} (IMAP v4 rev2) with great freedom f
 Since this specification is new, it is possible to be more constrained.  This specification only supports "/" as a folder separator.
 
 
-## Data formats
+### Folder metadata
 
-### Email
+Folders in the source data are represented by directories in the export.
+Directory names are encoded in UTF-8.
 
-Each IMAP/JMAP folder is represented as subdirectory under "mail" directory. For
-example, the folder INBOX would be represented as "mail/INBOX", and the
-folder "Archive/2024/2024-12" would be represented
-as "mail/Archive/2024/2024-12". Folder names are encoded in UTF-8.
+Each folder's metadata is described by "folder.json", with the exception
+of calendars and address books which are collections with mature interoperable
+export formats already.
 
-Each email folder's metatadata is described by "folder.json" (this name is REQUIRED),
-which has the following fields:
+The name of the folder metadata file MUST be "folder.json".  This file has the following data:
 
 | Attribute Name    | Type     | Mandatory? | Comment |
 | ----------------- | :------: | ---------- | ------- |
-| name | string | Yes | Folder name shown to users; see {{synchronizing-mailbox-folders}} |
+| name | string | Yes | Unicode folder name shown to users; see {{synchronizing-mailbox-folders}} |
 | allowed_keywords | array of strings (IMAP keywords) | No |PERMANENTFLAGS minus "\\*" {{IMAP4}}
-| uid | string | SHOULD* | Use OBJECTID from {{RFC8474}}
+| uid | string | SHOULD | Use OBJECTID from {{RFC8474}} or other id for non-mail
 | last_uid | unsigned 32 bit integer | Email folders | Last UID assigned in the folder. It is UIDNEXT value minus 1 {{IMAP4}}|
 | recent_uid | unsigned 32 bit integer | No | Lowest UID of a message with the \Recent flag {{IMAP4}}|
 | uidvalidity | unsigned 32 bit integer | Email folders | UIDVALIDITY value {{IMAP4}}|
@@ -531,42 +543,45 @@ which has the following fields:
 | highest_modseq | unsigned 64 bit integer | No |HIGHESTMODSEQ value {{RFC7162}}|
 | special_use | string | No |{{RFC6154}} SPECIAL-USE value. E.g. "inbox", "sent", "drafts", "junk", etc.|
 | sort_order |  | No |See Section 2, {{JMAP}}]|
-| items | array of content item names and flags | Yes | Mapping from UIDs to corresponding message files included in the archive|
+| items | array of content item names and fields | Yes | Mapping from UIDs to files included in the archive|
 | original_name | string | No |Original folder name (relative to its parent, if any) if the name can't be represented in filesystem, e.g. if it includes special characters|
 | comment | string | No |Can include information about partial export or filter used in human readable UTF-8 text|
-| removed | array of strings | No |List of messages (UIDs) removed since the last export |
+| removed | array of strings | No |List of items (UIDs) removed since the last export |
 
-Fields marked "Email folders" are REQUIRED in folders that hold email.  Folders of
-tasks or notes can leave them out, which is why the schema below requires only
+Fields marked "Email folders" are REQUIRED in folders that hold email (see {{email-export}}).
+Folders of tasks or notes can leave those fields out, which is why the schema below requires only
 name and items.
 
 The uid for a folder SHOULD be present.  For IMAP folders, this SHOULD be the OBJECTID defined by {{RFC8474}}.
 
-Each entry in "items" describes one message file in the folder:
+Each entry in "items" describes one message or object file in the folder:
 
 | Attribute Name    | Type     | Mandatory? | Comment |
 | ----------------- | :------: | ---------- | ------- |
-| uid | string | Yes | UID of the message in this folder |
-| filename | string | Yes | Name of the message file in this folder's directory |
-| flags | array of strings | No | IMAP flags and keywords {{IMAP4}} |
-| received_at | string (timestamp) | No | When the message arrived in the account: IMAP INTERNALDATE {{IMAP4}} or JMAP receivedAt {{JMAP}}, in UTC |
-| email_id | string | No | EMAILID {{RFC8474}} or JMAP Email id {{JMAP}} |
+| uid | string | Yes | UID of the object in this folder.  |
+| filename | string | Yes | Name of the file representing the object |
+| flags | array of strings | For emails | IMAP flags and keywords {{IMAP4}} |
+| received_at | string (timestamp) | When available | When the message arrived in the account: IMAP INTERNALDATE {{IMAP4}} or JMAP receivedAt {{JMAP}}, in UTC |
+| email_id | string | When available | EMAILID {{RFC8474}} or JMAP Email id {{JMAP}} |
 
-Exporters SHOULD include received_at when the source system records it.  The
-Date header field of the message is not a substitute: the sender sets it, and it
-can be wrong or forged.  Clients sort and search by the received date, so losing
-it changes how an account looks after a move.
+The "items" list is NOT intended to hold all kinds of properties for items.
+It's intended to hold "uid" and "filename" to allow importing and synchronization.  When
+the UID value is inside the object as well as in the folder.json listing (as will be
+the case for JSCalendar or Note objects), it MUST be identical.
 
-Exporters SHOULD include email_id when the source system assigns one.  Items with
-the same email_id in the same archive are copies of one message, whether in one
-folder or several.  An importer that can keep one message in several folders
-SHOULD import it once and place it in each of them.  When email_id is absent, an
-importer MAY treat byte-identical files as one message, but that is a guess:
-two distinct messages can be byte-identical, and copies of one message can differ
-if the server changed header fields when delivering the second copy.
+There are many more fields that could describe exported objects, including fields
+that are important for indexing or display listing (like an email's subject line,
+a contact's name or a task's due date).  All of these are stored within the
+object file, not in the "items" list in the folder.json file.  Email poses three exceptions:
+flags, received_at and email_id.  If exporting implementations find there are additional values
+that are very useful in the "items" list they MAY include those values, but this is
+discouraged especially for object models that have their own approaches for extension fields.
+Importers MUST NOT reject imported data that contains additional fields in items objects,
+as additional unrecognized fields here are considered safe to ignore.
 
-In an incremental update, a folder can both have items added/removed and be deleted in the time
-period elapsed, so it could have removed messages and flags as well as be a tombstone.
+
+In an incremental update, a folder can have removed items and be deleted itself in the time
+period elapsed, so the export could list removed items and at the same time be a tombstone folder.
 A full archive or snapshot SHOULD NOT include deleted folders with the deleted_at value.
 
 The folder.json format can be defined generally as follows.  Note that this
@@ -610,6 +625,39 @@ requirements:
 {::include ./examples/folder-tasks.json}
 ~~~
 {: #example-folder-tasks title="A folder.json example with incremental changes"}
+
+
+## Data formats
+
+### Email {#email-export}
+
+
+Each IMAP/JMAP folder is represented as subdirectory under "mail" directory. For
+example, the folder INBOX would be represented as "mail/INBOX", and the
+folder "Archive/2024/2024-12" would be represented
+as "mail/Archive/2024/2024-12".
+
+Individual emails are exported in EML format.
+
+The folder.json file contains additional properties for compatibility
+with IMAP: allowed_keywords, last_uid, recent_uid etc.
+In folder.json lists including email items, email exporters MUST include
+the "flags" value for each email archived as an EML file that has flags.  The
+"flags" value MAY be omitted if empty.
+
+Exporters SHOULD include received_at when the source system records it.  The
+Date header field of the message is not a substitute: the sender sets it, and it
+can be wrong or forged.  Clients sort and search by the received date, so losing
+it changes how an account looks after a move.
+
+Exporters SHOULD include email_id when the source system assigns one.  Items with
+the same email_id in the same archive are copies of one message, whether in one
+folder or several.  An importer that can keep one message in several folders
+SHOULD import it once and link it into each folder.  When email_id is absent, an
+importer MAY treat byte-identical files as one message, but that is a guess:
+two distinct messages can be byte-identical, and copies of one message can differ
+if the server changed header fields when delivering the second copy.
+
 
 ### Contacts
 
@@ -833,9 +881,12 @@ A file with an arbitrary name, such as calendar1.json, in a directory (e.g., /ca
 
 The `uid` value here corresponds to the ID used in the calendarIds property of the individual event item.
 
-#### Tasks
+### Tasks
 
-Tasks are also defined by {{JSCalendar}} using the "Task" object type.
+Tasks are exported into a top-level folder called "tasks" if they come from source
+data collections that can only contain tasks.
+
+Task objects are defined by {{JSCalendar}} using the "Task" object type.
 As with events, tasks MUST include the uid and updated fields to support synchronization.
 
 ~~~
@@ -922,6 +973,28 @@ If the value of "rel" for the link object is "enclosure", then the attachment SH
 be included in the PDPArchive. If the value of "rel" is another value, the target
 or attachment MAY be included in the PDPArchive export.
 
+### Additional top-level folders
+
+In addition to the top-level folders "mail", "tasks" etc, other top-level folders
+MAY be included in an export.  New top-level folders are intended to be used by
+extensions to the standard.
+
+TODO- IANA registry for additional top-level folder names
+
+### Mixed content folders
+
+Mixed content folders MUST NOT be at the top level but inside a
+"mixed" top-level folder.  A source that routinely combines tasks and notes inside
+project folders might export all its data to directories and files under the "mixed"
+top-level folder.  It is possible for the source to export only one object type
+in a mixed folder. For example a folder containing only notes might appear in the "mixed"
+top-level folder if the source would be capable of also including tasks; this
+conveys that the next time this folder is exported it might have
+new objects that aren't all the same type.
+
+Interoperability may be challenging between systems that offer mixed content folders
+and those that do not.  In particular, if PDPArchive is extended, mixed folders might
+contain object types beyond what is defined in this specification.
 
 ### Out of Scope {#out-of-scope}
 
