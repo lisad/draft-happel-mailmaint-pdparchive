@@ -570,7 +570,7 @@ Table of Contents
    *  Contents of top-level and sub-folders are individual data items
 
    The complete list of top-level folders with fixed names defined in
-   this specifiation is
+   this specification is
 
    *  "mail"
 
@@ -578,7 +578,7 @@ Table of Contents
 
    *  "calendars"
 
-   *  "sieve"
+   *  "tasks"
 
    *  "blob"
 
@@ -653,7 +653,7 @@ Table of Contents
                                   Table 1
 
    The value for version when this specification is finalized will be
-   determined then and should be placed here by the RFC Edtior.
+   determined then and should be placed here by the RFC Editor.
 
    More formally:
 
@@ -915,7 +915,7 @@ Table of Contents
    Folders in the source data are represented by directories in the
    export.  Directory names are encoded in UTF-8.
 
-   Each folder's metatadata is described by "folder.json", with the
+   Each folder's metadata is described by "folder.json", with the
    exception of calendars and address books which are collections with
    mature interoperable export formats already.
 
