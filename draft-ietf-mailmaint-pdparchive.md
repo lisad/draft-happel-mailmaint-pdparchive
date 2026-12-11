@@ -347,12 +347,12 @@ PDPArchive in general consists of:
 - Subfolders mapping to actual collections of individual data items plus additional metadata files
 - Contents of top-level and sub-folders are individual data items
 
-The complete list of top-level folders with fixed names defined in this specifiation is
+The complete list of top-level folders with fixed names defined in this specification is
 
 - "mail"
 - "contacts"
 - "calendars"
-- "sieve"
+- "tasks"
 - "blob"
 - "notes"
 - "mixed"
@@ -386,7 +386,7 @@ The archive.json file consists of three main sections with metadata about the ar
 | datasource/account   | Information about the source account (id, type, ...) |
 
 The value for `version` when this specification is finalized will be determined then and
-should be placed here by the RFC Edtior.
+should be placed here by the RFC Editor.
 
 
 More formally:
@@ -523,7 +523,7 @@ Since this specification is new, it is possible to be more constrained.  This sp
 Folders in the source data are represented by directories in the export.
 Directory names are encoded in UTF-8.
 
-Each folder's metatadata is described by "folder.json", with the exception
+Each folder's metadata is described by "folder.json", with the exception
 of calendars and address books which are collections with mature interoperable
 export formats already.
 
