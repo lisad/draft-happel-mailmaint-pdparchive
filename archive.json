@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T13:22:55.560497+00:00",
+  "timestamp": "2026-12-13T11:59:57.928701+00:00",
   "repo": "lisad/draft-happel-mailmaint-pdparchive",
   "labels": [
     {
@@ -194,11 +194,13 @@
       "state": "OPEN",
       "author": "lisad",
       "authorAssociation": "OWNER",
-      "assignees": [],
+      "assignees": [
+        "lisad"
+      ],
       "labels": [],
       "body": "Alexey, Hans-J\u00f6rg and I think the top level folder names like \"mail\" and \"calendar\" should be required to be exactly that string.  Importers can find out with absolute simplicity if there is mail in an archive or not.  The fixed structure can be used to channel extensibility so that an extension does not impact existing functionatly.\n\nTodo -   Exactly define the list - including capitalization and pluralization - be consistent\n\nTodo - IANA registry?",
       "createdAt": "2026-11-17T17:36:10Z",
-      "updatedAt": "2026-11-17T17:36:10Z",
+      "updatedAt": "2026-12-11T21:57:58Z",
       "closedAt": null,
       "comments": []
     },
@@ -215,6 +217,22 @@
       "body": "\nThe big level step-up is supporting full exports vs incremental updates.  An implementation should be able to do \"full exports\" without adding folder IDs, tracking opaque synchronization tokens, or any other db-affecting changes.  \n\nWe should also note that there are many other incremental improvements and we see no reason why an exporter cannot add value incrementally.\n* If scale is a concern, the exporter could do \"full exports\" on one collection at a time.  Even that can be useful to people.\n* Handling export for some data types and not others (calendar but not mail) could be a useful step.\n\nDo any requirements need to be modified so that implementors can partially implement PDPArchive without breaking requirements?  I'm thinking of requirements like \"MUST export folder UIDs\" to conditionals like \"MUST export folder UIDs if supporting incremental updates\"",
       "createdAt": "2026-11-17T17:44:57Z",
       "updatedAt": "2026-11-17T17:44:57Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 37,
+      "id": "I_kwDOQr7OuM8AAAABnowIsQ",
+      "title": "Calendar events and tasks together",
+      "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/issues/37",
+      "state": "OPEN",
+      "author": "lisad",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "The \"Calendar events and tasks\" section allows @type: \"Task\" in calendars and makes\n     calendarIds REQUIRED for \"these items,\" which includes tasks. Meanwhile, task-schema.json doesn't require calendarIds, and a task in tasks/\n     has no calendar to point to. That leaves several questions:\n     - Does a task with calendarIds go in calendars/<cal>/ or in tasks/?\n     - Is calendarIds required only there?",
+      "createdAt": "2026-12-11T21:57:51Z",
+      "updatedAt": "2026-12-11T21:57:51Z",
       "closedAt": null,
       "comments": []
     }
@@ -1143,6 +1161,66 @@
       "mergeCommit": {
         "oid": "707be83892eba573ed798721be8485278d0dbe2e"
       },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 38,
+      "id": "PR_kwDOQr7OuM8AAAABWMCpzA",
+      "title": "Adds more clarity about top-level folders and how extensibility should work",
+      "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/38",
+      "state": "OPEN",
+      "author": "lisad",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "our intent with top-level folders is that they contain an easy way to see what kind of data might be included in an export.  \"mixed\" data folders must therefore be an exception.\n\nWe've also talked about what is in the \"items\" list in folders.json recently which inspired me to be more clear about what that is intended to contain ( just enough to synch and interoperate!) and what the extension model is there.",
+      "createdAt": "2026-12-11T22:13:53Z",
+      "updatedAt": "2026-12-11T23:01:47Z",
+      "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
+      "baseRefName": "main",
+      "baseRefOid": "3b0b8f30e5938188af899f772a86a1061f3944f0",
+      "headRepository": "lisad/draft-happel-mailmaint-pdparchive",
+      "headRefName": "top-level-folders",
+      "headRefOid": "e03fe6dd7a0b19407acf4dc97ebef43eba30ce07",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "jcoffey-dev",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Looks good to me, and putting mixed folders under \"mixed\" clears up the folder type question nicely. A few small things:\n\n1. \"tasks\" isn't in the list of fixed top-level folders, but the Tasks section and the \"Additional top-level folders\" paragraph both name it.\n2. \"sieve\" is in that list, but there's no Sieve format yet (#22). Maybe leave it out until #22 lands, or note that it's reserved.\n3. Typos: \"specifiation\", \"Edtior\", and \"metatadata\" (that last one was already there).\n\nThe folder.json table here conflicts with #39 (the #36 change, which landed on your branch after #35 had already merged). I'll rebase #39 if this goes in first.\n",
+          "createdAt": "2026-12-11T22:41:17Z",
+          "updatedAt": "2026-12-11T22:41:17Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 39,
+      "id": "PR_kwDOQr7OuM8AAAABWMXv3w",
+      "title": "Ties the IMAP UID fields to uidvalidity instead of to each other (#36 against main)",
+      "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/39",
+      "state": "OPEN",
+      "author": "jcoffey-dev",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "This is #36 again, against main this time. #36 was merged into the nuanced-folder-reqts branch a few seconds after #35 had already gone into main, so it never reached main. The commit is the same.\n\nIt ties last_uid and uidvalidity to each other, makes recent_uid and highest_modseq require uidvalidity, and takes is_subscribed out of the group, since JMAP folders have it too.\n\nIt conflicts with #38 in the folder.json table and the paragraph under it. Whichever lands second needs a small fix there, and I'm happy to rebase this one after #38.\n",
+      "createdAt": "2026-12-11T22:41:09Z",
+      "updatedAt": "2026-12-11T22:41:09Z",
+      "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
+      "baseRefName": "main",
+      "baseRefOid": "3b0b8f30e5938188af899f772a86a1061f3944f0",
+      "headRepository": "jcoffey-dev/draft-happel-mailmaint-pdparchive",
+      "headRefName": "folder-imap-fields-depend-on-uidvalidity-main",
+      "headRefOid": "2171a50790190391eaa3197ea39cb915dbb32557",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
       "comments": [],
       "reviews": []
     }
