@@ -33,6 +33,22 @@
     "recent_uid": ["uidvalidity"],
     "highest_modseq": ["uidvalidity"]
   },
+  "if": {
+    "$comment": "If any item has modseq, every item must have it.",
+    "properties": {
+      "items": {
+        "contains": { "required": ["modseq"] }
+      }
+    },
+    "required": ["items"]
+  },
+  "then": {
+    "properties": {
+      "items": {
+        "items": { "required": ["modseq"] }
+      }
+    }
+  },
   "properties": {
     "name": {
       "type": "string"
@@ -56,12 +72,6 @@
       "type": "integer",
       "minimum": 1,
       "exclusiveMaximum": 2147483648
-    },
-    "modseqs": {
-      "type": "object",
-      "additionalProperties": {
-        "$ref": "#/$defs/mod-sequence-value"
-      }
     },
     "highest_modseq": {
       "$ref": "#/$defs/mod-sequence-value"
@@ -127,6 +137,10 @@
           "email_id": {
             "description": "EMAILID (RFC 8474) or JMAP Email id; items with the same email_id are copies of one message",
             "type": "string"
+          },
+          "modseq": {
+            "description": "MODSEQ of the message (RFC 7162)",
+            "$ref": "#/$defs/mod-sequence-value"
           }
         }
       }

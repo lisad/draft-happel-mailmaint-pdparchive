@@ -556,6 +556,7 @@ Each entry in "items" describes one message file in the folder:
 | flags | array of strings | No | IMAP flags and keywords {{IMAP4}} |
 | received_at | string (timestamp) | No | When the message arrived in the account: IMAP INTERNALDATE {{IMAP4}} or JMAP receivedAt {{JMAP}}, in UTC |
 | email_id | string | No | EMAILID {{RFC8474}} or JMAP Email id {{JMAP}} |
+| modseq | unsigned 64 bit integer | No | MODSEQ of the message {{RFC7162}} |
 
 Exporters SHOULD include received_at when the source system records it.  The
 Date header field of the message is not a substitute: the sender sets it, and it
@@ -569,6 +570,12 @@ SHOULD import it once and place it in each of them.  When email_id is absent, an
 importer MAY treat byte-identical files as one message, but that is a guess:
 two distinct messages can be byte-identical, and copies of one message can differ
 if the server changed header fields when delivering the second copy.
+
+Exporters SHOULD include modseq when the source folder has CONDSTORE {{RFC7162}}
+enabled.  Each message has its own MODSEQ, so this value belongs to the item, not
+the folder.  If any item in a folder has modseq, every item in that folder MUST
+have it: an importer or a synchronizing client cannot tell a missing value from
+an unchanged one.
 
 In an incremental update, a folder can both have items added/removed and be deleted in the time
 period elapsed, so it could have removed messages and flags as well as be a tombstone.
