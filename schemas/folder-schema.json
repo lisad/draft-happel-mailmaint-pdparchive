@@ -26,11 +26,12 @@
 
   "type": "object",
   "required": ["name", "items"],
-  "$comment": "dependentRequired: Email folders MUST have last_uid, uidvalidity and is_subscribed",
+  "$comment": "IMAP UID state: uidvalidity and last_uid go together, and recent_uid and highest_modseq only make sense with uidvalidity. Folders without IMAP UIDs leave all of them out.",
   "dependentRequired": {
-    "last_uid": ["uidvalidity", "is_subscribed"],
-    "uidvalidity": ["last_uid", "is_subscribed"],
-    "is_subscribed": ["last_uid", "uidvalidity"]
+    "uidvalidity": ["last_uid"],
+    "last_uid": ["uidvalidity"],
+    "recent_uid": ["uidvalidity"],
+    "highest_modseq": ["uidvalidity"]
   },
   "properties": {
     "name": {
