@@ -5,10 +5,10 @@
 mailmaint                                                   H. J. Happel
 Internet-Draft                                                   audriga
 Intended status: Standards Track                            L. Dusseault
-Expires: 14 June 2027                           Data Transfer Initiative
+Expires: 18 June 2027                           Data Transfer Initiative
                                                              A. Melnikov
                                                                Isode Ltd
-                                                        11 December 2026
+                                                        15 December 2026
 
 
                    Personal Data Portability Archive
@@ -53,7 +53,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 14 June 2027.
+   This Internet-Draft will expire on 18 June 2027.
 
 Copyright Notice
 
@@ -939,7 +939,7 @@ Table of Contents
    |                  |             |            | [RFC8474] or other  |
    |                  |             |            | id for non-mail     |
    +------------------+-------------+------------+---------------------+
-   | last_uid         | unsigned 32 | Email      | Last UID assigned   |
+   | last_uid         | unsigned 32 | IMAP       | Last UID assigned   |
    |                  | bit integer | folders    | in the folder.  It  |
    |                  |             |            | is UIDNEXT value    |
    |                  |             |            | minus 1 [IMAP4]     |
@@ -949,12 +949,14 @@ Table of Contents
    |                  |             |            | \Recent flag        |
    |                  |             |            | [IMAP4]             |
    +------------------+-------------+------------+---------------------+
-   | uidvalidity      | unsigned 32 | Email      | UIDVALIDITY value   |
+   | uidvalidity      | unsigned 32 | IMAP       | UIDVALIDITY value   |
    |                  | bit integer | folders    | [IMAP4]             |
    +------------------+-------------+------------+---------------------+
-   | is_subscribed    |   boolean   | Email      | Is the folder       |
-   |                  |             | folders    | returned by IMAP    |
-   |                  |             |            | LSUB?  [IMAP4]      |
+   | is_subscribed    |   boolean   | No         | Is the folder       |
+   |                  |             |            | subscribed?  IMAP   |
+   |                  |             |            | LSUB [IMAP4] or     |
+   |                  |             |            | JMAP isSubscribed   |
+   |                  |             |            | [JMAP]              |
    +------------------+-------------+------------+---------------------+
    | deleted_at       |    string   | No         | Folder has been     |
    |                  | (timestamp) |            | DELETED - this is   |
@@ -1007,10 +1009,18 @@ Table of Contents
 
                                   Table 2
 
-   Fields marked "Email folders" are REQUIRED in folders that hold email
-   (see Section 6.3.1).  Folders of tasks or notes can leave those
-   fields out, which is why the schema below requires only name and
-   items.
+   <<<<<<< HEAD Fields marked "Email folders" are REQUIRED in folders
+   that hold email (see Section 6.3.1).  Folders of tasks or notes can
+   leave those fields out, which is why the schema below requires only
+   name and items. ======= A folder exported from an IMAP server SHOULD
+   include the fields marked "IMAP folders".  The schema does not depend
+   on what kind of folder it is: a folder can mix mail, tasks and notes,
+   and messages can come from a source that has no IMAP UIDs.  Instead,
+   the IMAP UID fields go together.  A folder that has uidvalidity MUST
+   have last_uid, and the reverse.  A folder that has recent_uid or
+   highest_modseq MUST have uidvalidity, since those values mean nothing
+   without it.  A folder without IMAP UIDs leaves all of them out, which
+   is why the schema below requires only name and items. >>>>>>> main
 
    The uid for a folder SHOULD be present.  For IMAP folders, this
    SHOULD be the OBJECTID defined by [RFC8474].
@@ -1104,11 +1114,12 @@ Table of Contents
 
   "type": "object",
   "required": ["name", "items"],
-  "$comment": "dependentRequired: Email folders MUST have last_uid, uidvalidity and is_subscribed",
+  "$comment": "IMAP UID state: uidvalidity and last_uid go together, and recent_uid and highest_modseq only make sense with uidvalidity. Folders without IMAP UIDs leave all of them out.",
   "dependentRequired": {
-    "last_uid": ["uidvalidity", "is_subscribed"],
-    "uidvalidity": ["last_uid", "is_subscribed"],
-    "is_subscribed": ["last_uid", "uidvalidity"]
+    "uidvalidity": ["last_uid"],
+    "last_uid": ["uidvalidity"],
+    "recent_uid": ["uidvalidity"],
+    "highest_modseq": ["uidvalidity"]
   },
   "properties": {
     "name": {
