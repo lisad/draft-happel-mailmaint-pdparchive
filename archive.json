@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T11:59:57.928701+00:00",
+  "timestamp": "2026-12-15T18:40:47.594526+00:00",
   "repo": "lisad/draft-happel-mailmaint-pdparchive",
   "labels": [
     {
@@ -1176,13 +1176,13 @@
       "labels": [],
       "body": "our intent with top-level folders is that they contain an easy way to see what kind of data might be included in an export.  \"mixed\" data folders must therefore be an exception.\n\nWe've also talked about what is in the \"items\" list in folders.json recently which inspired me to be more clear about what that is intended to contain ( just enough to synch and interoperate!) and what the extension model is there.",
       "createdAt": "2026-12-11T22:13:53Z",
-      "updatedAt": "2026-12-11T23:01:47Z",
+      "updatedAt": "2026-12-15T18:37:29Z",
       "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "baseRefName": "main",
-      "baseRefOid": "3b0b8f30e5938188af899f772a86a1061f3944f0",
+      "baseRefOid": "eab8039b2822b13853a914034fad6844eea447bc",
       "headRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "headRefName": "top-level-folders",
-      "headRefOid": "e03fe6dd7a0b19407acf4dc97ebef43eba30ce07",
+      "headRefOid": "950ed6c83bc6516da9566883231bc879d1bcf3d6",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -1196,27 +1196,202 @@
           "updatedAt": "2026-12-11T22:41:17Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABerrE9Q",
+          "commit": {
+            "abbreviatedOid": "e03fe6d"
+          },
+          "author": "aamelnikov",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T15:14:54Z",
+          "updatedAt": "2026-12-15T15:14:54Z",
+          "comments": [
+            {
+              "originalPosition": 11,
+              "body": "Did we decide that we also want to be able to port Sieve scripts? If yes, then have both \"tasks\" and \"sieve\"?",
+              "createdAt": "2026-12-15T15:14:54Z",
+              "updatedAt": "2026-12-15T15:14:54Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABerzYVA",
+          "commit": {
+            "abbreviatedOid": "9bd5f2b"
+          },
+          "author": "aamelnikov",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T15:21:50Z",
+          "updatedAt": "2026-12-15T15:21:50Z",
+          "comments": [
+            {
+              "originalPosition": 142,
+              "body": "Have we lost modseqs in export? These are optional, but each message has its own. And if any message has it, all of them must have it.",
+              "createdAt": "2026-12-15T15:21:50Z",
+              "updatedAt": "2026-12-15T15:21:50Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABer0-0g",
+          "commit": {
+            "abbreviatedOid": "950ed6c"
+          },
+          "author": "jcoffey-dev",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T15:23:10Z",
+          "updatedAt": "2026-12-15T15:23:10Z",
+          "comments": [
+            {
+              "originalPosition": 11,
+              "body": "Yes, I'd like Sieve scripts to be portable. Moving to a new provider and losing all your filters is one of the things people complain about most, and the scripts are plain text, so they're easy to carry.\n\nI'd keep both \"tasks\" and \"sieve\" in the list, with \"sieve\" marked as reserved until #22 defines the format. That way nobody uses the name for something else in the meantime. If that works for everyone, I'm happy to send a PR for #22.\n",
+              "createdAt": "2026-12-15T15:23:10Z",
+              "updatedAt": "2026-12-15T15:23:10Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABer5y7g",
+          "commit": {
+            "abbreviatedOid": "950ed6c"
+          },
+          "author": "jcoffey-dev",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T15:27:14Z",
+          "updatedAt": "2026-12-15T15:27:14Z",
+          "comments": [
+            {
+              "originalPosition": 142,
+              "body": "Yes, it looks like they got lost. The text used to have a \"modseqs\" map from UID to MODSEQ, and it went away in the March restructure (a4dfa7c). The schema still has that map, though, so the text and the schema don't agree right now. I missed that in #34.\n\nSince there's now an items list, I'd put it there: an optional \"modseq\" on each item, next to received_at and email_id, with the rule that if any item has one, every item does. Then the old map can come out of the schema. I can send that as a small PR that only touches the items table, if that works for you.\n",
+              "createdAt": "2026-12-15T15:27:14Z",
+              "updatedAt": "2026-12-15T15:27:14Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABeucvgQ",
+          "commit": {
+            "abbreviatedOid": "950ed6c"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T17:48:53Z",
+          "updatedAt": "2026-12-15T17:48:53Z",
+          "comments": [
+            {
+              "originalPosition": 142,
+              "body": "Thanks for these catches, and yes a PR would be lovely",
+              "createdAt": "2026-12-15T17:48:53Z",
+              "updatedAt": "2026-12-15T17:48:53Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABevO_iw",
+          "commit": {
+            "abbreviatedOid": "950ed6c"
+          },
+          "author": "jcoffey-dev",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T18:37:29Z",
+          "updatedAt": "2026-12-15T18:37:29Z",
+          "comments": [
+            {
+              "originalPosition": 142,
+              "body": "Thanks, opened #40 for it.",
+              "createdAt": "2026-12-15T18:37:29Z",
+              "updatedAt": "2026-12-15T18:37:29Z"
+            }
+          ]
+        }
+      ]
     },
     {
       "number": 39,
       "id": "PR_kwDOQr7OuM8AAAABWMXv3w",
       "title": "Ties the IMAP UID fields to uidvalidity instead of to each other (#36 against main)",
       "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/39",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "jcoffey-dev",
       "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "This is #36 again, against main this time. #36 was merged into the nuanced-folder-reqts branch a few seconds after #35 had already gone into main, so it never reached main. The commit is the same.\n\nIt ties last_uid and uidvalidity to each other, makes recent_uid and highest_modseq require uidvalidity, and takes is_subscribed out of the group, since JMAP folders have it too.\n\nIt conflicts with #38 in the folder.json table and the paragraph under it. Whichever lands second needs a small fix there, and I'm happy to rebase this one after #38.\n",
       "createdAt": "2026-12-11T22:41:09Z",
-      "updatedAt": "2026-12-11T22:41:09Z",
+      "updatedAt": "2026-12-14T23:09:11Z",
       "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "baseRefName": "main",
       "baseRefOid": "3b0b8f30e5938188af899f772a86a1061f3944f0",
       "headRepository": "jcoffey-dev/draft-happel-mailmaint-pdparchive",
       "headRefName": "folder-imap-fields-depend-on-uidvalidity-main",
       "headRefOid": "2171a50790190391eaa3197ea39cb915dbb32557",
+      "closedAt": "2026-12-14T23:09:11Z",
+      "mergedAt": "2026-12-14T23:09:11Z",
+      "mergedBy": "lisad",
+      "mergeCommit": {
+        "oid": "eab8039b2822b13853a914034fad6844eea447bc"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 40,
+      "id": "PR_kwDOQr7OuM8AAAABXK7GCw",
+      "title": "Moves per-message MODSEQ into the folder items list",
+      "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/40",
+      "state": "OPEN",
+      "author": "jcoffey-dev",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Follows up Alexey's question on #38 (line 576): the text lost the UID-to-MODSEQ map in the March restructure (a4dfa7c), but the schema still had it.\n\n- The items table gets an optional `modseq`, next to `received_at` and `email_id`.\n- New paragraph: exporters SHOULD include it when the folder has CONDSTORE; if any item in a folder has `modseq`, every item MUST.\n- Schema: `modseq` on each item, the old top-level `modseqs` map removed, and an if/then that enforces the any-means-all rule.\n- examples/folder.json: each item now has a `modseq`.\n\nThis is based on main, so it touches the same items table that #38 rewrites. Whichever merges second needs a small rebase; I'm happy to do it on this side.\n\n`validate_examples.py`: 18 passed. The draft renders with the same warnings as main.\n",
+      "createdAt": "2026-12-15T18:36:08Z",
+      "updatedAt": "2026-12-15T18:36:08Z",
+      "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
+      "baseRefName": "main",
+      "baseRefOid": "eab8039b2822b13853a914034fad6844eea447bc",
+      "headRepository": "jcoffey-dev/draft-happel-mailmaint-pdparchive",
+      "headRefName": "item-modseq",
+      "headRefOid": "279b17c9c366f51ac3aa5df0daa0ffa7d7f6f45b",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 41,
+      "id": "PR_kwDOQr7OuM8AAAABXK9hJA",
+      "title": "Removes the folder-level flags map from the folder schema",
+      "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/41",
+      "state": "OPEN",
+      "author": "jcoffey-dev",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "A leftover from the March restructure (a4dfa7c), found next to the `modseqs` one in #40.\n\nBefore that change the folder schema had a `uids` list and a `flags` map from UID to flags. The restructure replaced both with `items`, where each entry carries its own `flags`, and removed `uids`, but the `flags` map stayed. The text no longer describes it and no example uses it, so this takes it out of the schema.\n\nWith this and #40, every property in the folder schema matches a row in the folder.json table.\n\nSchema only. `validate_examples.py`: 18 passed. Merges cleanly with #38 and #40.\n",
+      "createdAt": "2026-12-15T18:38:31Z",
+      "updatedAt": "2026-12-15T18:38:31Z",
+      "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
+      "baseRefName": "main",
+      "baseRefOid": "eab8039b2822b13853a914034fad6844eea447bc",
+      "headRepository": "jcoffey-dev/draft-happel-mailmaint-pdparchive",
+      "headRefName": "folder-flags-map-out",
+      "headRefOid": "91428bfbfcaba8ba5aa4938feeb231216909fcd7",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
