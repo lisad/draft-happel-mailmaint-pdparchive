@@ -131,15 +131,6 @@
         }
       }
     },
-    "flags": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      }
-    },
     "allowed_keywords": {
       "type": "array",
       "items": {
