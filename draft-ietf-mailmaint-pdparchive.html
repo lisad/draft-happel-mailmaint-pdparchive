@@ -1051,7 +1051,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Happel, et al.</td>
-<td class="center">Expires 17 June 2027</td>
+<td class="center">Expires 19 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1064,12 +1064,12 @@ svg {
 <dd class="internet-draft">draft-ietf-mailmaint-pdparchive-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-14" class="published">14 December 2026</time>
+<time datetime="2026-12-16" class="published">16 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-17">17 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-19">19 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1127,7 +1127,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 17 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 19 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1245,6 +1245,9 @@ svg {
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.1">
                     <p id="section-toc.1-1.6.2.2.2.1.1"><a href="#section-6.2.1" class="auto internal xref">6.2.1</a>.  <a href="#name-file-and-folder-names" class="internal xref">File and folder names</a></p>
 </li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.2">
+                    <p id="section-toc.1-1.6.2.2.2.2.1"><a href="#section-6.2.2" class="auto internal xref">6.2.2</a>.  <a href="#name-folder-metadata" class="internal xref">Folder metadata</a></p>
+</li>
                 </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
@@ -1266,13 +1269,22 @@ svg {
                     <p id="section-toc.1-1.6.2.3.2.5.1"><a href="#section-6.3.5" class="auto internal xref">6.3.5</a>.  <a href="#name-calendar-collection-items" class="internal xref">Calendar Collection Items</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.6">
-                    <p id="section-toc.1-1.6.2.3.2.6.1"><a href="#section-6.3.6" class="auto internal xref">6.3.6</a>.  <a href="#name-notes" class="internal xref">Notes</a></p>
+                    <p id="section-toc.1-1.6.2.3.2.6.1"><a href="#section-6.3.6" class="auto internal xref">6.3.6</a>.  <a href="#name-tasks" class="internal xref">Tasks</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.7">
-                    <p id="section-toc.1-1.6.2.3.2.7.1"><a href="#section-6.3.7" class="auto internal xref">6.3.7</a>.  <a href="#name-attachments" class="internal xref">Attachments</a></p>
+                    <p id="section-toc.1-1.6.2.3.2.7.1"><a href="#section-6.3.7" class="auto internal xref">6.3.7</a>.  <a href="#name-notes" class="internal xref">Notes</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.8">
-                    <p id="section-toc.1-1.6.2.3.2.8.1"><a href="#section-6.3.8" class="auto internal xref">6.3.8</a>.  <a href="#name-out-of-scope" class="internal xref">Out of Scope</a></p>
+                    <p id="section-toc.1-1.6.2.3.2.8.1"><a href="#section-6.3.8" class="auto internal xref">6.3.8</a>.  <a href="#name-attachments" class="internal xref">Attachments</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.9">
+                    <p id="section-toc.1-1.6.2.3.2.9.1"><a href="#section-6.3.9" class="auto internal xref">6.3.9</a>.  <a href="#name-additional-top-level-folder" class="internal xref">Additional top-level folders</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.10">
+                    <p id="section-toc.1-1.6.2.3.2.10.1"><a href="#section-6.3.10" class="auto internal xref">6.3.10</a>. <a href="#name-mixed-content-folders" class="internal xref">Mixed content folders</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.11">
+                    <p id="section-toc.1-1.6.2.3.2.11.1"><a href="#section-6.3.11" class="auto internal xref">6.3.11</a>. <a href="#name-out-of-scope" class="internal xref">Out of Scope</a></p>
 </li>
                 </ul>
 </li>
@@ -1680,6 +1692,30 @@ access - knowing what new data has been added.<a href="#section-3.1.3-1" class="
           <p id="section-6-3.4.1">Contents of top-level and sub-folders are individual data items<a href="#section-6-3.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
+<p id="section-6-4">The complete list of top-level folders with fixed names defined in this specification is<a href="#section-6-4" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6-5.1">
+          <p id="section-6-5.1.1">"mail"<a href="#section-6-5.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-5.2">
+          <p id="section-6-5.2.1">"contacts"<a href="#section-6-5.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-5.3">
+          <p id="section-6-5.3.1">"calendars"<a href="#section-6-5.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-5.4">
+          <p id="section-6-5.4.1">"tasks"<a href="#section-6-5.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-5.5">
+          <p id="section-6-5.5.1">"blob"<a href="#section-6-5.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-5.6">
+          <p id="section-6-5.6.1">"notes"<a href="#section-6-5.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-5.7">
+          <p id="section-6-5.7.1">"mixed"<a href="#section-6-5.7.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
 <div id="archive-metadata-file">
 <section id="section-6.1">
         <h3 id="name-archive-metadata-file">
@@ -1736,11 +1772,11 @@ access - knowing what new data has been added.<a href="#section-3.1.3-1" class="
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">archive/version</td>
-              <td class="text-left" rowspan="1" colspan="1">PDPA spec version</td>
+              <td class="text-left" rowspan="1" colspan="1">PDPA spec version e.g. "draft-ietf-mailmaint-pdparchive-03" or "RFCXXXXX"</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">archive/generator</td>
-              <td class="text-left" rowspan="1" colspan="1">Archive generator</td>
+              <td class="text-left" rowspan="1" colspan="1">Archive generator: software library or service name and optional version</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">dataset/extent</td>
@@ -1772,10 +1808,12 @@ access - knowing what new data has been added.<a href="#section-3.1.3-1" class="
             </tr>
           </tbody>
         </table>
-<p id="section-6.1-4">More formally:<a href="#section-6.1-4" class="pilcrow">¶</a></p>
+<p id="section-6.1-4">The value for <code>version</code> when this specification is finalized will be determined then and
+should be placed here by the RFC Editor.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
+<p id="section-6.1-5">More formally:<a href="#section-6.1-5" class="pilcrow">¶</a></p>
 <span id="name-general-json-schema-for-arc"></span><div id="archive-schema">
 <figure id="figure-1">
-          <div class="alignLeft art-text artwork" id="section-6.1-5.1">
+          <div class="alignLeft art-text artwork" id="section-6.1-6.1">
 <pre>
 {
   "$id": "https://id.schemas.pub/o/DTI/PDPArchive/archive",
@@ -1875,10 +1913,10 @@ access - knowing what new data has been added.<a href="#section-3.1.3-1" class="
 <a href="#name-general-json-schema-for-arc" class="selfRef">General JSON Schema for archive.json</a>
           </figcaption></figure>
 </div>
-<p id="section-6.1-6">Example of archive.json (full export):<a href="#section-6.1-6" class="pilcrow">¶</a></p>
+<p id="section-6.1-7">Example of archive.json (full export):<a href="#section-6.1-7" class="pilcrow">¶</a></p>
 <span id="name-a-basic-archivejson-example"></span><div id="archive-example">
 <figure id="figure-2">
-          <div class="alignLeft art-text artwork" id="section-6.1-7.1">
+          <div class="alignLeft art-text artwork" id="section-6.1-8.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/archive",
@@ -1890,7 +1928,7 @@ access - knowing what new data has been added.<a href="#section-3.1.3-1" class="
     "name": "Jane's data export (2025-10-19)",
     "note": "Personal account export",
     "timestamp": "2025-10-18T23:20:59Z",
-    "version": "PDPA v1.0",
+    "version": "draft-ietf-mailmaint-pdparchive-03",
     "generator": "PDPA exporter v0.9"
   },
   "dataset": {
@@ -1910,8 +1948,8 @@ access - knowing what new data has been added.<a href="#section-3.1.3-1" class="
 <a href="#name-a-basic-archivejson-example" class="selfRef">A basic archive.json example</a>
           </figcaption></figure>
 </div>
-<p id="section-6.1-8">PDPArchive generators <span class="bcp14">MUST</span> use <span>[<a href="#IJSON" class="cite xref">IJSON</a>]</span> to more safely generate this and other
-JSON outputs.<a href="#section-6.1-8" class="pilcrow">¶</a></p>
+<p id="section-6.1-9">PDPArchive generators <span class="bcp14">MUST</span> use <span>[<a href="#IJSON" class="cite xref">IJSON</a>]</span> to more safely generate this and other
+JSON outputs.<a href="#section-6.1-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="folder-structure">
@@ -2028,24 +2066,17 @@ with nested folders cannot be accurately copied unless folder structure can also
 <p id="section-6.2.1-3">Since this specification is new, it is possible to be more constrained.  This specification only supports "/" as a folder separator.<a href="#section-6.2.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-</section>
-</div>
-<div id="data-formats">
-<section id="section-6.3">
-        <h3 id="name-data-formats">
-<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-data-formats" class="section-name selfRef">Data formats</a>
-        </h3>
-<div id="email">
-<section id="section-6.3.1">
-          <h4 id="name-email">
-<a href="#section-6.3.1" class="section-number selfRef">6.3.1. </a><a href="#name-email" class="section-name selfRef">Email</a>
+<div id="folder-metadata">
+<section id="section-6.2.2">
+          <h4 id="name-folder-metadata">
+<a href="#section-6.2.2" class="section-number selfRef">6.2.2. </a><a href="#name-folder-metadata" class="section-name selfRef">Folder metadata</a>
           </h4>
-<p id="section-6.3.1-1">Each IMAP/JMAP folder is represented as subdirectory under "mail" directory. For
-example, the folder INBOX would be represented as "mail/INBOX", and the
-folder "Archive/2024/2024-12" would be represented
-as "mail/Archive/2024/2024-12". Folder names are encoded in UTF-8.<a href="#section-6.3.1-1" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-2">Each email folder's metatadata is described by "folder.json" (this name is <span class="bcp14">REQUIRED</span>),
-which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-1">Folders in the source data are represented by directories in the export.
+Directory names are encoded in UTF-8.<a href="#section-6.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-2">Each folder's metadata is described by "folder.json", with the exception
+of calendars and address books which are collections with mature interoperable
+export formats already.<a href="#section-6.2.2-2" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-3">The name of the folder metadata file <span class="bcp14">MUST</span> be "folder.json".  This file has the following data:<a href="#section-6.2.2-3" class="pilcrow">¶</a></p>
 <table class="center" id="table-2">
             <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
 <thead>
@@ -2061,7 +2092,7 @@ which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a>
                 <td class="text-left" rowspan="1" colspan="1">name</td>
                 <td class="text-center" rowspan="1" colspan="1">string</td>
                 <td class="text-left" rowspan="1" colspan="1">Yes</td>
-                <td class="text-left" rowspan="1" colspan="1">Folder name shown to users; see <a href="#synchronizing-mailbox-folders" class="auto internal xref">Section 6.5.2</a>
+                <td class="text-left" rowspan="1" colspan="1">Unicode folder name shown to users; see <a href="#synchronizing-mailbox-folders" class="auto internal xref">Section 6.5.2</a>
 </td>
               </tr>
               <tr>
@@ -2075,9 +2106,9 @@ which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a>
                 <td class="text-left" rowspan="1" colspan="1">uid</td>
                 <td class="text-center" rowspan="1" colspan="1">string</td>
                 <td class="text-left" rowspan="1" colspan="1">
-                  <span class="bcp14">SHOULD</span>*</td>
-                <td class="text-left" rowspan="1" colspan="1">Use OBJECTID from <span>[<a href="#RFC8474" class="cite xref">RFC8474</a>]</span>
+                  <span class="bcp14">SHOULD</span>
 </td>
+                <td class="text-left" rowspan="1" colspan="1">Use OBJECTID from <span>[<a href="#RFC8474" class="cite xref">RFC8474</a>]</span> or other id for non-mail</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">last_uid</td>
@@ -2141,9 +2172,9 @@ which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">items</td>
-                <td class="text-center" rowspan="1" colspan="1">array of content item names and flags</td>
+                <td class="text-center" rowspan="1" colspan="1">array of content item names and fields</td>
                 <td class="text-left" rowspan="1" colspan="1">Yes</td>
-                <td class="text-left" rowspan="1" colspan="1">Mapping from UIDs to corresponding message files included in the archive</td>
+                <td class="text-left" rowspan="1" colspan="1">Mapping from UIDs to files included in the archive</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">original_name</td>
@@ -2161,20 +2192,26 @@ which has the following fields:<a href="#section-6.3.1-2" class="pilcrow">¶</a>
                 <td class="text-left" rowspan="1" colspan="1">removed</td>
                 <td class="text-center" rowspan="1" colspan="1">array of strings</td>
                 <td class="text-left" rowspan="1" colspan="1">No</td>
-                <td class="text-left" rowspan="1" colspan="1">List of messages (UIDs) removed since the last export</td>
+                <td class="text-left" rowspan="1" colspan="1">List of items (UIDs) removed since the last export</td>
               </tr>
             </tbody>
           </table>
-<p id="section-6.3.1-4">A folder exported from an IMAP server <span class="bcp14">SHOULD</span> include the fields marked "IMAP
+<p id="section-6.2.2-5">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Fields marked "Email folders" are <span class="bcp14">REQUIRED</span> in folders that hold email (see <a href="#email-export" class="auto internal xref">Section 6.3.1</a>).
+Folders of tasks or notes can leave those fields out, which is why the schema below requires only
+name and items.
+=======
+A folder exported from an IMAP server <span class="bcp14">SHOULD</span> include the fields marked "IMAP
 folders".  The schema does not depend on what kind of folder it is: a folder can
 mix mail, tasks and notes, and messages can come from a source that has no IMAP
 UIDs.  Instead, the IMAP UID fields go together.  A folder that has uidvalidity
 <span class="bcp14">MUST</span> have last_uid, and the reverse.  A folder that has recent_uid or
 highest_modseq <span class="bcp14">MUST</span> have uidvalidity, since those values mean nothing without it.
 A folder without IMAP UIDs leaves all of them out, which is why the schema below
-requires only name and items.<a href="#section-6.3.1-4" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-5">The uid for a folder <span class="bcp14">SHOULD</span> be present.  For IMAP folders, this <span class="bcp14">SHOULD</span> be the OBJECTID defined by <span>[<a href="#RFC8474" class="cite xref">RFC8474</a>]</span>.<a href="#section-6.3.1-5" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-6">Each entry in "items" describes one message file in the folder:<a href="#section-6.3.1-6" class="pilcrow">¶</a></p>
+requires only name and items.
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; main<a href="#section-6.2.2-5" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-6">The uid for a folder <span class="bcp14">SHOULD</span> be present.  For IMAP folders, this <span class="bcp14">SHOULD</span> be the OBJECTID defined by <span>[<a href="#RFC8474" class="cite xref">RFC8474</a>]</span>.<a href="#section-6.2.2-6" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-7">Each entry in "items" describes one message or object file in the folder:<a href="#section-6.2.2-7" class="pilcrow">¶</a></p>
 <table class="center" id="table-3">
             <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
 <thead>
@@ -2190,57 +2227,59 @@ requires only name and items.<a href="#section-6.3.1-4" class="pilcrow">¶</a></
                 <td class="text-left" rowspan="1" colspan="1">uid</td>
                 <td class="text-center" rowspan="1" colspan="1">string</td>
                 <td class="text-left" rowspan="1" colspan="1">Yes</td>
-                <td class="text-left" rowspan="1" colspan="1">UID of the message in this folder</td>
+                <td class="text-left" rowspan="1" colspan="1">UID of the object in this folder.</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">filename</td>
                 <td class="text-center" rowspan="1" colspan="1">string</td>
                 <td class="text-left" rowspan="1" colspan="1">Yes</td>
-                <td class="text-left" rowspan="1" colspan="1">Name of the message file in this folder's directory</td>
+                <td class="text-left" rowspan="1" colspan="1">Name of the file representing the object</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">flags</td>
                 <td class="text-center" rowspan="1" colspan="1">array of strings</td>
-                <td class="text-left" rowspan="1" colspan="1">No</td>
+                <td class="text-left" rowspan="1" colspan="1">For emails</td>
                 <td class="text-left" rowspan="1" colspan="1">IMAP flags and keywords <span>[<a href="#IMAP4" class="cite xref">IMAP4</a>]</span>
 </td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">received_at</td>
                 <td class="text-center" rowspan="1" colspan="1">string (timestamp)</td>
-                <td class="text-left" rowspan="1" colspan="1">No</td>
+                <td class="text-left" rowspan="1" colspan="1">When available</td>
                 <td class="text-left" rowspan="1" colspan="1">When the message arrived in the account: IMAP INTERNALDATE <span>[<a href="#IMAP4" class="cite xref">IMAP4</a>]</span> or JMAP receivedAt <span>[<a href="#JMAP" class="cite xref">JMAP</a>]</span>, in UTC</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">email_id</td>
                 <td class="text-center" rowspan="1" colspan="1">string</td>
-                <td class="text-left" rowspan="1" colspan="1">No</td>
+                <td class="text-left" rowspan="1" colspan="1">When available</td>
                 <td class="text-left" rowspan="1" colspan="1">EMAILID <span>[<a href="#RFC8474" class="cite xref">RFC8474</a>]</span> or JMAP Email id <span>[<a href="#JMAP" class="cite xref">JMAP</a>]</span>
 </td>
               </tr>
             </tbody>
           </table>
-<p id="section-6.3.1-8">Exporters <span class="bcp14">SHOULD</span> include received_at when the source system records it.  The
-Date header field of the message is not a substitute: the sender sets it, and it
-can be wrong or forged.  Clients sort and search by the received date, so losing
-it changes how an account looks after a move.<a href="#section-6.3.1-8" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-9">Exporters <span class="bcp14">SHOULD</span> include email_id when the source system assigns one.  Items with
-the same email_id in the same archive are copies of one message, whether in one
-folder or several.  An importer that can keep one message in several folders
-<span class="bcp14">SHOULD</span> import it once and place it in each of them.  When email_id is absent, an
-importer <span class="bcp14">MAY</span> treat byte-identical files as one message, but that is a guess:
-two distinct messages can be byte-identical, and copies of one message can differ
-if the server changed header fields when delivering the second copy.<a href="#section-6.3.1-9" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-10">In an incremental update, a folder can both have items added/removed and be deleted in the time
-period elapsed, so it could have removed messages and flags as well as be a tombstone.
-A full archive or snapshot <span class="bcp14">SHOULD NOT</span> include deleted folders with the deleted_at value.<a href="#section-6.3.1-10" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-11">The folder.json format can be defined generally as follows.  Note that this
+<p id="section-6.2.2-9">The "items" list is NOT intended to hold all kinds of properties for items.
+It's intended to hold "uid" and "filename" to allow importing and synchronization.  When
+the UID value is inside the object as well as in the folder.json listing (as will be
+the case for JSCalendar or Note objects), it <span class="bcp14">MUST</span> be identical.<a href="#section-6.2.2-9" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-10">There are many more fields that could describe exported objects, including fields
+that are important for indexing or display listing (like an email's subject line,
+a contact's name or a task's due date).  All of these are stored within the
+object file, not in the "items" list in the folder.json file.  Email poses three exceptions:
+flags, received_at and email_id.  If exporting implementations find there are additional values
+that are very useful in the "items" list they <span class="bcp14">MAY</span> include those values, but this is
+discouraged especially for object models that have their own approaches for extension fields.
+Importers <span class="bcp14">MUST NOT</span> reject imported data that contains additional fields in items objects,
+as additional unrecognized fields here are considered safe to ignore.<a href="#section-6.2.2-10" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-11">In an incremental update, a folder can have removed items and be deleted itself in the time
+period elapsed, so the export could list removed items and at the same time be a tombstone folder.
+A full archive or snapshot <span class="bcp14">SHOULD NOT</span> include deleted folders with the deleted_at value.<a href="#section-6.2.2-11" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-12">The folder.json format can be defined generally as follows.  Note that this
 covers folders containing tasks, notes or emails, so the fields that
 are specific to IMAP folders are not required.  The folder.json format is NOT
-used for calendars or address books, which already have their own JSON format defined.<a href="#section-6.3.1-11" class="pilcrow">¶</a></p>
+used for calendars or address books, which already have their own JSON format defined.<a href="#section-6.2.2-12" class="pilcrow">¶</a></p>
 <span id="name-general-json-schema-for-fol"></span><div id="folder-schema">
 <figure id="figure-3">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-12.1">
+            <div class="alignLeft art-text artwork" id="section-6.2.2-13.1">
 <pre>
 {
   "$id": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2398,10 +2437,10 @@ used for calendars or address books, which already have their own JSON format de
 <a href="#name-general-json-schema-for-fol" class="selfRef">General JSON Schema for folder.json</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.1-13">Example of folder.json (full export):<a href="#section-6.3.1-13" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-14">Example of folder.json (full export):<a href="#section-6.2.2-14" class="pilcrow">¶</a></p>
 <span id="name-a-basic-folderjson-example"></span><div id="example1">
 <figure id="figure-4">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-14.1">
+            <div class="alignLeft art-text artwork" id="section-6.2.2-15.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2447,15 +2486,15 @@ used for calendars or address books, which already have their own JSON format de
 <a href="#name-a-basic-folderjson-example" class="selfRef">A basic folder.json example</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.1-15">UIDs <span class="bcp14">SHOULD</span> always be strings.  This allows systems with UIDs that are not
+<p id="section-6.2.2-16">UIDs <span class="bcp14">SHOULD</span> always be strings.  This allows systems with UIDs that are not
 integers to export and synchronize data reliably.  IMAP UIDs can always be
-converted back to integers.<a href="#section-6.3.1-15" class="pilcrow">¶</a></p>
-<p id="section-6.3.1-16">Example of folder.json that shows incremental changes from the previous export shown above.
+converted back to integers.<a href="#section-6.2.2-16" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-17">Example of folder.json that shows incremental changes from the previous export shown above.
 In this example 2 messages with UIDs 3 and 15 were removed. Message with UID 1 has updated
-flags. Several new messages were added, some of them are with flags set.<a href="#section-6.3.1-16" class="pilcrow">¶</a></p>
+flags. Several new messages were added, some of them are with flags set.<a href="#section-6.2.2-17" class="pilcrow">¶</a></p>
 <span id="name-a-folderjson-example-with-i"></span><div id="example2">
 <figure id="figure-5">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-17.1">
+            <div class="alignLeft art-text artwork" id="section-6.2.2-18.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2504,11 +2543,11 @@ flags. Several new messages were added, some of them are with flags set.<a href=
 <a href="#name-a-folderjson-example-with-i" class="selfRef">A folder.json example with incremental changes</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.1-18">Finally, to show an example containing no IMAP content but also meets schema
-requirements:<a href="#section-6.3.1-18" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-19">Finally, to show an example containing no IMAP content but also meets schema
+requirements:<a href="#section-6.2.2-19" class="pilcrow">¶</a></p>
 <span id="name-a-folderjson-example-with-in"></span><div id="example-folder-tasks">
 <figure id="figure-6">
-            <div class="alignLeft art-text artwork" id="section-6.3.1-19.1">
+            <div class="alignLeft art-text artwork" id="section-6.2.2-20.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/folder",
@@ -2537,6 +2576,41 @@ requirements:<a href="#section-6.3.1-18" class="pilcrow">¶</a></p>
 <a href="#name-a-folderjson-example-with-in" class="selfRef">A folder.json example with incremental changes</a>
             </figcaption></figure>
 </div>
+</section>
+</div>
+</section>
+</div>
+<div id="data-formats">
+<section id="section-6.3">
+        <h3 id="name-data-formats">
+<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-data-formats" class="section-name selfRef">Data formats</a>
+        </h3>
+<div id="email-export">
+<section id="section-6.3.1">
+          <h4 id="name-email">
+<a href="#section-6.3.1" class="section-number selfRef">6.3.1. </a><a href="#name-email" class="section-name selfRef">Email</a>
+          </h4>
+<p id="section-6.3.1-1">Each IMAP/JMAP folder is represented as subdirectory under "mail" directory. For
+example, the folder INBOX would be represented as "mail/INBOX", and the
+folder "Archive/2024/2024-12" would be represented
+as "mail/Archive/2024/2024-12".<a href="#section-6.3.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-2">Individual emails are exported in EML format.<a href="#section-6.3.1-2" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-3">The folder.json file contains additional properties for compatibility
+with IMAP: allowed_keywords, last_uid, recent_uid etc.
+In folder.json lists including email items, email exporters <span class="bcp14">MUST</span> include
+the "flags" value for each email archived as an EML file that has flags.  The
+"flags" value <span class="bcp14">MAY</span> be omitted if empty.<a href="#section-6.3.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-4">Exporters <span class="bcp14">SHOULD</span> include received_at when the source system records it.  The
+Date header field of the message is not a substitute: the sender sets it, and it
+can be wrong or forged.  Clients sort and search by the received date, so losing
+it changes how an account looks after a move.<a href="#section-6.3.1-4" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-5">Exporters <span class="bcp14">SHOULD</span> include email_id when the source system assigns one.  Items with
+the same email_id in the same archive are copies of one message, whether in one
+folder or several.  An importer that can keep one message in several folders
+<span class="bcp14">SHOULD</span> import it once and link it into each folder.  When email_id is absent, an
+importer <span class="bcp14">MAY</span> treat byte-identical files as one message, but that is a guess:
+two distinct messages can be byte-identical, and copies of one message can differ
+if the server changed header fields when delivering the second copy.<a href="#section-6.3.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="contacts">
@@ -2924,7 +2998,7 @@ multiple recurrences of the same underlying event.<a href="#section-6.3.4-5.1.1"
 </li>
             <li class="normal" id="section-6.3.4-5.4">
               <p id="section-6.3.4-5.4.1">The <code>@type</code> property for one of these items <span class="bcp14">MUST</span> be "Event" or "Task".  JSCalendar
-Groups are out of scope; see <a href="#out-of-scope" class="auto internal xref">Section 6.3.8</a>.<a href="#section-6.3.4-5.4.1" class="pilcrow">¶</a></p>
+Groups are out of scope; see <a href="#out-of-scope" class="auto internal xref">Section 6.3.11</a>.<a href="#section-6.3.4-5.4.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-6.3.4-5.5">
               <p id="section-6.3.4-5.5.1">Recurrence rules <span class="bcp14">SHOULD</span> be fully exported, unless it's clear from the use case
@@ -3573,16 +3647,20 @@ collections it belongs to.<a href="#section-6.3.4-9" class="pilcrow">¶</a></p>
             </figcaption></figure>
 </div>
 <p id="section-6.3.5-7">The <code>uid</code> value here corresponds to the ID used in the calendarIds property of the individual event item.<a href="#section-6.3.5-7" class="pilcrow">¶</a></p>
+</section>
+</div>
 <div id="tasks">
-<section id="section-6.3.5.1">
-            <h5 id="name-tasks">
-<a href="#section-6.3.5.1" class="section-number selfRef">6.3.5.1. </a><a href="#name-tasks" class="section-name selfRef">Tasks</a>
-            </h5>
-<p id="section-6.3.5.1-1">Tasks are also defined by <span>[<a href="#JSCalendar" class="cite xref">JSCalendar</a>]</span> using the "Task" object type.
-As with events, tasks <span class="bcp14">MUST</span> include the uid and updated fields to support synchronization.<a href="#section-6.3.5.1-1" class="pilcrow">¶</a></p>
+<section id="section-6.3.6">
+          <h4 id="name-tasks">
+<a href="#section-6.3.6" class="section-number selfRef">6.3.6. </a><a href="#name-tasks" class="section-name selfRef">Tasks</a>
+          </h4>
+<p id="section-6.3.6-1">Tasks are exported into a top-level folder called "tasks" if they come from source
+data collections that can only contain tasks.<a href="#section-6.3.6-1" class="pilcrow">¶</a></p>
+<p id="section-6.3.6-2">Task objects are defined by <span>[<a href="#JSCalendar" class="cite xref">JSCalendar</a>]</span> using the "Task" object type.
+As with events, tasks <span class="bcp14">MUST</span> include the uid and updated fields to support synchronization.<a href="#section-6.3.6-2" class="pilcrow">¶</a></p>
 <span id="name-schema-for-tasks"></span><div id="task-schema">
 <figure id="figure-17">
-              <div class="alignLeft art-text artwork" id="section-6.3.5.1-2.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.6-3.1">
 <pre>
 {
   "$id": "https://id.schemas.pub/o/DTI/PDPArchive/task",
@@ -3863,12 +3941,12 @@ As with events, tasks <span class="bcp14">MUST</span> include the uid and update
 </div>
 <figcaption><a href="#figure-17" class="selfRef">Figure 17</a>:
 <a href="#name-schema-for-tasks" class="selfRef">Schema for tasks</a>
-              </figcaption></figure>
+            </figcaption></figure>
 </div>
-<p id="section-6.3.5.1-3">For example, a file called task1.json could contain:<a href="#section-6.3.5.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.3.6-4">For example, a file called task1.json could contain:<a href="#section-6.3.6-4" class="pilcrow">¶</a></p>
 <span id="name-task-example"></span><div id="task1">
 <figure id="figure-18">
-              <div class="alignLeft art-text artwork" id="section-6.3.5.1-4.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.6-5.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/task",
@@ -3884,28 +3962,26 @@ As with events, tasks <span class="bcp14">MUST</span> include the uid and update
 </div>
 <figcaption><a href="#figure-18" class="selfRef">Figure 18</a>:
 <a href="#name-task-example" class="selfRef">Task example</a>
-              </figcaption></figure>
-</div>
-</section>
+            </figcaption></figure>
 </div>
 </section>
 </div>
 <div id="notes">
-<section id="section-6.3.6">
+<section id="section-6.3.7">
           <h4 id="name-notes">
-<a href="#section-6.3.6" class="section-number selfRef">6.3.6. </a><a href="#name-notes" class="section-name selfRef">Notes</a>
+<a href="#section-6.3.7" class="section-number selfRef">6.3.7. </a><a href="#name-notes" class="section-name selfRef">Notes</a>
           </h4>
-<p id="section-6.3.6-1">Notes are simple, free-form text or documents, typically attached to a task,
+<p id="section-6.3.7-1">Notes are simple, free-form text or documents, typically attached to a task,
 contact, or event, or kept standalone (e.g. a personal notebook). VJournal,
 first defined in <span>[<a href="#iCalendar" class="cite xref">iCalendar</a>]</span> and also used by <span>[<a href="#CalDAV" class="cite xref">CalDAV</a>]</span>, was not carried
 forward into <span>[<a href="#JSCalendar" class="cite xref">JSCalendar</a>]</span> (see https://jmap.io/spec-calendars.html), so
-there is no existing JSON format for notes to build on.<a href="#section-6.3.6-1" class="pilcrow">¶</a></p>
-<p id="section-6.3.6-2">This specification therefore defines a minimal, PDPArchive-specific Note
+there is no existing JSON format for notes to build on.<a href="#section-6.3.7-1" class="pilcrow">¶</a></p>
+<p id="section-6.3.7-2">This specification therefore defines a minimal, PDPArchive-specific Note
 schema, following the same <code>uid</code>/<code>updated</code> conventions used elsewhere for
-synchronization (see <a href="#uid-updated" class="auto internal xref">Section 6.5.1</a>).<a href="#section-6.3.6-2" class="pilcrow">¶</a></p>
+synchronization (see <a href="#uid-updated" class="auto internal xref">Section 6.5.1</a>).<a href="#section-6.3.7-2" class="pilcrow">¶</a></p>
 <span id="name-schema-for-notes"></span><div id="note-schema">
 <figure id="figure-19">
-            <div class="alignLeft art-text artwork" id="section-6.3.6-3.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.7-3.1">
 <pre>
 {
   "$id": "https://id.schemas.pub/o/DTI/PDPArchive/note",
@@ -3956,10 +4032,10 @@ synchronization (see <a href="#uid-updated" class="auto internal xref">Section 6
 <a href="#name-schema-for-notes" class="selfRef">Schema for notes</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.6-4">For example, a file called note1.json could contain:<a href="#section-6.3.6-4" class="pilcrow">¶</a></p>
+<p id="section-6.3.7-4">For example, a file called note1.json could contain:<a href="#section-6.3.7-4" class="pilcrow">¶</a></p>
 <span id="name-note-example"></span><div id="example-note1">
 <figure id="figure-20">
-            <div class="alignLeft art-text artwork" id="section-6.3.6-5.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.7-5.1">
 <pre>
 {
   "$schema": "https://id.schemas.pub/o/DTI/PDPArchive/note",
@@ -3987,19 +4063,19 @@ synchronization (see <a href="#uid-updated" class="auto internal xref">Section 6
 <a href="#name-note-example" class="selfRef">Note example</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.6-6">The <code>contentType</code> field indicates how to interpret <code>body</code>; if <code>contentType</code> is absent, <code>body</code> is plain text. An exporter that only has an HTML-formatted note <span class="bcp14">SHOULD</span> set <code>contentType</code> to "text/html" rather than attempt a lossy conversion to plain text.<a href="#section-6.3.6-6" class="pilcrow">¶</a></p>
-<p id="section-6.3.6-7">A note that has attachments can reference them using <code>links</code> (see <a href="#files-attachments" class="auto internal xref">Section 6.3.7</a>).<a href="#section-6.3.6-7" class="pilcrow">¶</a></p>
+<p id="section-6.3.7-6">The <code>contentType</code> field indicates how to interpret <code>body</code>; if <code>contentType</code> is absent, <code>body</code> is plain text. An exporter that only has an HTML-formatted note <span class="bcp14">SHOULD</span> set <code>contentType</code> to "text/html" rather than attempt a lossy conversion to plain text.<a href="#section-6.3.7-6" class="pilcrow">¶</a></p>
+<p id="section-6.3.7-7">A note that has attachments can reference them using <code>links</code> (see <a href="#files-attachments" class="auto internal xref">Section 6.3.8</a>).<a href="#section-6.3.7-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="files-attachments">
-<section id="section-6.3.7">
+<section id="section-6.3.8">
           <h4 id="name-attachments">
-<a href="#section-6.3.7" class="section-number selfRef">6.3.7. </a><a href="#name-attachments" class="section-name selfRef">Attachments</a>
+<a href="#section-6.3.8" class="section-number selfRef">6.3.8. </a><a href="#name-attachments" class="section-name selfRef">Attachments</a>
           </h4>
-<p id="section-6.3.7-1">An attachment <span class="bcp14">MAY</span> be stored as a separate file with the filename used as the <code>blobId</code>,
+<p id="section-6.3.8-1">An attachment <span class="bcp14">MAY</span> be stored as a separate file with the filename used as the <code>blobId</code>,
 as opposed to inline or referenced externally.  This section explains how to
-handle enclosed or included attachments that are not inline.<a href="#section-6.3.7-1" class="pilcrow">¶</a></p>
-<p id="section-6.3.7-2">This proposal follows the lead of <span>[<a href="#JMAPCalendars" class="cite xref">JMAPCalendars</a>]</span>, using the <code>links</code> field on
+handle enclosed or included attachments that are not inline.<a href="#section-6.3.8-1" class="pilcrow">¶</a></p>
+<p id="section-6.3.8-2">This proposal follows the lead of <span>[<a href="#JMAPCalendars" class="cite xref">JMAPCalendars</a>]</span>, using the <code>links</code> field on
 objects that have attachments.  The <code>links</code> field holds Link Objects, defined
 in <span>[<a href="#JSCalendar" class="cite xref">JSCalendar</a>]</span>, which uses <code>href</code> and requires a URI value. Using <code>href</code> is problematic: it is defined
 to have a URI value, but no commonly used URI supports partial
@@ -4009,20 +4085,20 @@ because it is possible for software importing or working with the export files t
 through the various sub-directories until it finds the file named with the exact <code>blobId</code> value.
 Although this pattern is copied from JMAP, it should not be necessary to implement JMAP to
 assign blobs a blobId that is unique within an export, and use that blobId value in link object
-data.<a href="#section-6.3.7-2" class="pilcrow">¶</a></p>
-<p id="section-6.3.7-3">The <code>blobId</code> values assigned <span class="bcp14">MUST</span> be unique across the export.<a href="#section-6.3.7-3" class="pilcrow">¶</a></p>
-<p id="section-6.3.7-4">The location of attachments within folders or sub-folders in the export is defined
+data.<a href="#section-6.3.8-2" class="pilcrow">¶</a></p>
+<p id="section-6.3.8-3">The <code>blobId</code> values assigned <span class="bcp14">MUST</span> be unique across the export.<a href="#section-6.3.8-3" class="pilcrow">¶</a></p>
+<p id="section-6.3.8-4">The location of attachments within folders or sub-folders in the export is defined
 by the exporting service.  Software generating PDPArchives <span class="bcp14">MAY</span> put attachments in a
 single folder, multiple folders, or nested folders. Software importing or interpreting
 PDPArchives <span class="bcp14">MUST</span> be prepared to search through the archive folders to find the correct
-attachment with matching blobId name.<a href="#section-6.3.7-4" class="pilcrow">¶</a></p>
-<p id="section-6.3.7-5">NOTE: This offers no explicit support for exported files that are standalone and
+attachment with matching blobId name.<a href="#section-6.3.8-4" class="pilcrow">¶</a></p>
+<p id="section-6.3.8-5">NOTE: This offers no explicit support for exported files that are standalone and
 not attachments.  While those kinds of files could always just be part of the export, there's nothing
-in this specification to say where those would be listed or what role they would serve.<a href="#section-6.3.7-5" class="pilcrow">¶</a></p>
-<p id="section-6.3.7-6">The Link object is shared by the Note, Task, and Event schemas (<a href="#note-schema" class="auto internal xref">Figure 19</a>, <a href="#task-schema" class="auto internal xref">Figure 17</a>, <a href="#event-schema" class="auto internal xref">Figure 13</a>), so it is defined once here:<a href="#section-6.3.7-6" class="pilcrow">¶</a></p>
+in this specification to say where those would be listed or what role they would serve.<a href="#section-6.3.8-5" class="pilcrow">¶</a></p>
+<p id="section-6.3.8-6">The Link object is shared by the Note, Task, and Event schemas (<a href="#note-schema" class="auto internal xref">Figure 19</a>, <a href="#task-schema" class="auto internal xref">Figure 17</a>, <a href="#event-schema" class="auto internal xref">Figure 13</a>), so it is defined once here:<a href="#section-6.3.8-6" class="pilcrow">¶</a></p>
 <span id="name-schema-for-link-objects-att"></span><div id="link-schema">
 <figure id="figure-21">
-            <div class="alignLeft art-text artwork" id="section-6.3.7-7.1">
+            <div class="alignLeft art-text artwork" id="section-6.3.8-7.1">
 <pre>
 {
   "$id": "https://id.schemas.pub/o/DTI/PDPArchive/link",
@@ -4062,22 +4138,51 @@ in this specification to say where those would be listed or what role they would
 <a href="#name-schema-for-link-objects-att" class="selfRef">Schema for Link objects (attachments and references)</a>
             </figcaption></figure>
 </div>
-<p id="section-6.3.7-8">If the value of "rel" for the link object is "enclosure", then the attachment <span class="bcp14">SHOULD</span>
+<p id="section-6.3.8-8">If the value of "rel" for the link object is "enclosure", then the attachment <span class="bcp14">SHOULD</span>
 be included in the PDPArchive. If the value of "rel" is another value, the target
-or attachment <span class="bcp14">MAY</span> be included in the PDPArchive export.<a href="#section-6.3.7-8" class="pilcrow">¶</a></p>
+or attachment <span class="bcp14">MAY</span> be included in the PDPArchive export.<a href="#section-6.3.8-8" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="additional-top-level-folders">
+<section id="section-6.3.9">
+          <h4 id="name-additional-top-level-folder">
+<a href="#section-6.3.9" class="section-number selfRef">6.3.9. </a><a href="#name-additional-top-level-folder" class="section-name selfRef">Additional top-level folders</a>
+          </h4>
+<p id="section-6.3.9-1">In addition to the top-level folders "mail", "tasks" etc, other top-level folders
+<span class="bcp14">MAY</span> be included in an export.  New top-level folders are intended to be used by
+extensions to the standard.<a href="#section-6.3.9-1" class="pilcrow">¶</a></p>
+<p id="section-6.3.9-2">TODO- IANA registry for additional top-level folder names<a href="#section-6.3.9-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="mixed-content-folders">
+<section id="section-6.3.10">
+          <h4 id="name-mixed-content-folders">
+<a href="#section-6.3.10" class="section-number selfRef">6.3.10. </a><a href="#name-mixed-content-folders" class="section-name selfRef">Mixed content folders</a>
+          </h4>
+<p id="section-6.3.10-1">Mixed content folders <span class="bcp14">MUST NOT</span> be at the top level but inside a
+"mixed" top-level folder.  A source that routinely combines tasks and notes inside
+project folders might export all its data to directories and files under the "mixed"
+top-level folder.  It is possible for the source to export only one object type
+in a mixed folder. For example a folder containing only notes might appear in the "mixed"
+top-level folder if the source would be capable of also including tasks; this
+conveys that the next time this folder is exported it might have
+new objects that aren't all the same type.<a href="#section-6.3.10-1" class="pilcrow">¶</a></p>
+<p id="section-6.3.10-2">Interoperability may be challenging between systems that offer mixed content folders
+and those that do not.  In particular, if PDPArchive is extended, mixed folders might
+contain object types beyond what is defined in this specification.<a href="#section-6.3.10-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="out-of-scope">
-<section id="section-6.3.8">
+<section id="section-6.3.11">
           <h4 id="name-out-of-scope">
-<a href="#section-6.3.8" class="section-number selfRef">6.3.8. </a><a href="#name-out-of-scope" class="section-name selfRef">Out of Scope</a>
+<a href="#section-6.3.11" class="section-number selfRef">6.3.11. </a><a href="#name-out-of-scope" class="section-name selfRef">Out of Scope</a>
           </h4>
-<p id="section-6.3.8-1">Groups as defined in JSCalendar are NOT part of this archive format.  Groups in JSCalendar can combine events and tasks in a container.  This specification, for consistency and simplicity, uses folders and requires individual objects to be in separate files.<a href="#section-6.3.8-1" class="pilcrow">¶</a></p>
-<p id="section-6.3.8-2">VFREEBUSY objects are not part of this archive format.  Calendar software can calculate freebusy time from event data.  Use cases that are not satisfied by this limitation could extend this archive format but understanding what it means to backup, restore, export or import freebusy data would need to be fleshed out.<a href="#section-6.3.8-2" class="pilcrow">¶</a></p>
-<p id="section-6.3.8-3">VTIMEZONE objects are not part of this archive format.  Timezones are more
+<p id="section-6.3.11-1">Groups as defined in JSCalendar are NOT part of this archive format.  Groups in JSCalendar can combine events and tasks in a container.  This specification, for consistency and simplicity, uses folders and requires individual objects to be in separate files.<a href="#section-6.3.11-1" class="pilcrow">¶</a></p>
+<p id="section-6.3.11-2">VFREEBUSY objects are not part of this archive format.  Calendar software can calculate freebusy time from event data.  Use cases that are not satisfied by this limitation could extend this archive format but understanding what it means to backup, restore, export or import freebusy data would need to be fleshed out.<a href="#section-6.3.11-2" class="pilcrow">¶</a></p>
+<p id="section-6.3.11-3">VTIMEZONE objects are not part of this archive format.  Timezones are more
 likely to be system objects referred to by calendar objects in modern calendar
 systems, than personal data.  If there are use cases for timezones as personal
-data, this specification can be extended to explain how that would work.<a href="#section-6.3.8-3" class="pilcrow">¶</a></p>
+data, this specification can be extended to explain how that would work.<a href="#section-6.3.11-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -4273,7 +4378,7 @@ specification.<a href="#section-6.5.2-4" class="pilcrow">¶</a></p>
           <h4 id="name-synchronizing-files-and-att">
 <a href="#section-6.5.3" class="section-number selfRef">6.5.3. </a><a href="#name-synchronizing-files-and-att" class="section-name selfRef">Synchronizing files and attachments</a>
           </h4>
-<p id="section-6.5.3-1"><code>blobId</code> values (see <a href="#files-attachments" class="auto internal xref">Section 6.3.7</a>) <span class="bcp14">SHOULD</span> remain stable across repeated exports of the same underlying binary content, so that importers can recognize an attachment they have already synchronized and avoid re-transferring it. This mirrors the <code>uid</code> stability requirement in <a href="#uid-updated" class="auto internal xref">Section 6.5.1</a>, applied to attachments and their <code>blobId</code>.<a href="#section-6.5.3-1" class="pilcrow">¶</a></p>
+<p id="section-6.5.3-1"><code>blobId</code> values (see <a href="#files-attachments" class="auto internal xref">Section 6.3.8</a>) <span class="bcp14">SHOULD</span> remain stable across repeated exports of the same underlying binary content, so that importers can recognize an attachment they have already synchronized and avoid re-transferring it. This mirrors the <code>uid</code> stability requirement in <a href="#uid-updated" class="auto internal xref">Section 6.5.1</a>, applied to attachments and their <code>blobId</code>.<a href="#section-6.5.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>

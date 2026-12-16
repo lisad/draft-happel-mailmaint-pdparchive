@@ -5,10 +5,10 @@
 mailmaint                                                   H. J. Happel
 Internet-Draft                                                   audriga
 Intended status: Standards Track                            L. Dusseault
-Expires: 17 June 2027                           Data Transfer Initiative
+Expires: 19 June 2027                           Data Transfer Initiative
                                                              A. Melnikov
                                                                Isode Ltd
-                                                        14 December 2026
+                                                        16 December 2026
 
 
                    Personal Data Portability Archive
@@ -53,7 +53,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 17 June 2027.
+   This Internet-Draft will expire on 19 June 2027.
 
 Copyright Notice
 
@@ -98,15 +98,19 @@ Table of Contents
      6.1.  Archive metadata file
      6.2.  Folder structure
        6.2.1.  File and folder names
+       6.2.2.  Folder metadata
      6.3.  Data formats
        6.3.1.  Email
        6.3.2.  Contacts
        6.3.3.  Using RFC9610 address book objects
        6.3.4.  Calendar events and tasks
        6.3.5.  Calendar Collection Items
-       6.3.6.  Notes
-       6.3.7.  Attachments
-       6.3.8.  Out of Scope
+       6.3.6.  Tasks
+       6.3.7.  Notes
+       6.3.8.  Attachments
+       6.3.9.  Additional top-level folders
+       6.3.10. Mixed content folders
+       6.3.11. Out of Scope
      6.4.  Container format
      6.5.  Synchronization requirements
        6.5.1.  Always include 'uid' and 'updated'
@@ -565,6 +569,23 @@ Table of Contents
 
    *  Contents of top-level and sub-folders are individual data items
 
+   The complete list of top-level folders with fixed names defined in
+   this specification is
+
+   *  "mail"
+
+   *  "contacts"
+
+   *  "calendars"
+
+   *  "tasks"
+
+   *  "blob"
+
+   *  "notes"
+
+   *  "mixed"
+
 6.1.  Archive metadata file
 
    The archive.json file consists of three main sections with metadata
@@ -601,11 +622,11 @@ Table of Contents
       | archive/    | Archive timestamp                             |
       | timestamp   |                                               |
       +-------------+-----------------------------------------------+
-      | archive/    | PDPA spec version                             |
-      | version     |                                               |
+      | archive/    | PDPA spec version e.g. "draft-ietf-mailmaint- |
+      | version     | pdparchive-03" or "RFCXXXXX"                  |
       +-------------+-----------------------------------------------+
-      | archive/    | Archive generator                             |
-      | generator   |                                               |
+      | archive/    | Archive generator: software library or        |
+      | generator   | service name and optional version             |
       +-------------+-----------------------------------------------+
       | dataset/    | Extent of the archive (full, partial)         |
       | extent      |                                               |
@@ -630,6 +651,9 @@ Table of Contents
       +-------------+-----------------------------------------------+
 
                                   Table 1
+
+   The value for version when this specification is finalized will be
+   determined then and should be placed here by the RFC Editor.
 
    More formally:
 
@@ -740,7 +764,7 @@ Table of Contents
     "name": "Jane's data export (2025-10-19)",
     "note": "Personal account export",
     "timestamp": "2025-10-18T23:20:59Z",
-    "version": "PDPA v1.0",
+    "version": "draft-ietf-mailmaint-pdparchive-03",
     "generator": "PDPA exporter v0.9"
   },
   "dataset": {
@@ -886,24 +910,24 @@ Table of Contents
    constrained.  This specification only supports "/" as a folder
    separator.
 
-6.3.  Data formats
+6.2.2.  Folder metadata
 
-6.3.1.  Email
+   Folders in the source data are represented by directories in the
+   export.  Directory names are encoded in UTF-8.
 
-   Each IMAP/JMAP folder is represented as subdirectory under "mail"
-   directory.  For example, the folder INBOX would be represented as
-   "mail/INBOX", and the folder "Archive/2024/2024-12" would be
-   represented as "mail/Archive/2024/2024-12".  Folder names are encoded
-   in UTF-8.
+   Each folder's metadata is described by "folder.json", with the
+   exception of calendars and address books which are collections with
+   mature interoperable export formats already.
 
-   Each email folder's metatadata is described by "folder.json" (this
-   name is REQUIRED), which has the following fields:
+   The name of the folder metadata file MUST be "folder.json".  This
+   file has the following data:
 
    +==================+=============+============+=====================+
    | Attribute Name   |     Type    | Mandatory? | Comment             |
    +==================+=============+============+=====================+
-   | name             |    string   | Yes        | Folder name shown   |
-   |                  |             |            | to users; see       |
+   | name             |    string   | Yes        | Unicode folder      |
+   |                  |             |            | name shown to       |
+   |                  |             |            | users; see          |
    |                  |             |            | Section 6.5.2       |
    +------------------+-------------+------------+---------------------+
    | allowed_keywords |   array of  | No         | PERMANENTFLAGS      |
@@ -911,8 +935,9 @@ Table of Contents
    |                  |    (IMAP    |            |                     |
    |                  |  keywords)  |            |                     |
    +------------------+-------------+------------+---------------------+
-   | uid              |    string   | SHOULD*    | Use OBJECTID from   |
-   |                  |             |            | [RFC8474]           |
+   | uid              |    string   | SHOULD     | Use OBJECTID from   |
+   |                  |             |            | [RFC8474] or other  |
+   |                  |             |            | id for non-mail     |
    +------------------+-------------+------------+---------------------+
    | last_uid         | unsigned 32 | IMAP       | Last UID assigned   |
    |                  | bit integer | folders    | in the folder.  It  |
@@ -955,10 +980,9 @@ Table of Contents
    |                  |             |            | [JMAP]]             |
    +------------------+-------------+------------+---------------------+
    | items            |   array of  | Yes        | Mapping from UIDs   |
-   |                  |   content   |            | to corresponding    |
-   |                  |  item names |            | message files       |
-   |                  |  and flags  |            | included in the     |
-   |                  |             |            | archive             |
+   |                  |   content   |            | to files included   |
+   |                  |  item names |            | in the archive      |
+   |                  |  and fields |            |                     |
    +------------------+-------------+------------+---------------------+
    | original_name    |    string   | No         | Original folder     |
    |                  |             |            | name (relative to   |
@@ -977,7 +1001,7 @@ Table of Contents
    |                  |             |            | human readable      |
    |                  |             |            | UTF-8 text          |
    +------------------+-------------+------------+---------------------+
-   | removed          |   array of  | No         | List of messages    |
+   | removed          |   array of  | No         | List of items       |
    |                  |   strings   |            | (UIDs) removed      |
    |                  |             |            | since the last      |
    |                  |             |            | export              |
@@ -985,68 +1009,76 @@ Table of Contents
 
                                   Table 2
 
-   A folder exported from an IMAP server SHOULD include the fields
-   marked "IMAP folders".  The schema does not depend on what kind of
-   folder it is: a folder can mix mail, tasks and notes, and messages
-   can come from a source that has no IMAP UIDs.  Instead, the IMAP UID
-   fields go together.  A folder that has uidvalidity MUST have
-   last_uid, and the reverse.  A folder that has recent_uid or
+   <<<<<<< HEAD Fields marked "Email folders" are REQUIRED in folders
+   that hold email (see Section 6.3.1).  Folders of tasks or notes can
+   leave those fields out, which is why the schema below requires only
+   name and items. ======= A folder exported from an IMAP server SHOULD
+   include the fields marked "IMAP folders".  The schema does not depend
+   on what kind of folder it is: a folder can mix mail, tasks and notes,
+   and messages can come from a source that has no IMAP UIDs.  Instead,
+   the IMAP UID fields go together.  A folder that has uidvalidity MUST
+   have last_uid, and the reverse.  A folder that has recent_uid or
    highest_modseq MUST have uidvalidity, since those values mean nothing
    without it.  A folder without IMAP UIDs leaves all of them out, which
-   is why the schema below requires only name and items.
+   is why the schema below requires only name and items. >>>>>>> main
 
    The uid for a folder SHOULD be present.  For IMAP folders, this
    SHOULD be the OBJECTID defined by [RFC8474].
 
-   Each entry in "items" describes one message file in the folder:
+   Each entry in "items" describes one message or object file in the
+   folder:
 
    +=============+=============+============+==========================+
    | Attribute   |     Type    | Mandatory? | Comment                  |
    | Name        |             |            |                          |
    +=============+=============+============+==========================+
-   | uid         |    string   | Yes        | UID of the message       |
-   |             |             |            | in this folder           |
+   | uid         |    string   | Yes        | UID of the object in     |
+   |             |             |            | this folder.             |
    +-------------+-------------+------------+--------------------------+
-   | filename    |    string   | Yes        | Name of the message      |
-   |             |             |            | file in this             |
-   |             |             |            | folder's directory       |
+   | filename    |    string   | Yes        | Name of the file         |
+   |             |             |            | representing the         |
+   |             |             |            | object                   |
    +-------------+-------------+------------+--------------------------+
-   | flags       |   array of  | No         | IMAP flags and           |
+   | flags       |   array of  | For emails | IMAP flags and           |
    |             |   strings   |            | keywords [IMAP4]         |
    +-------------+-------------+------------+--------------------------+
-   | received_at |    string   | No         | When the message         |
-   |             | (timestamp) |            | arrived in the           |
+   | received_at |    string   | When       | When the message         |
+   |             | (timestamp) | available  | arrived in the           |
    |             |             |            | account: IMAP            |
    |             |             |            | INTERNALDATE [IMAP4]     |
    |             |             |            | or JMAP receivedAt       |
    |             |             |            | [JMAP], in UTC           |
    +-------------+-------------+------------+--------------------------+
-   | email_id    |    string   | No         | EMAILID [RFC8474] or     |
-   |             |             |            | JMAP Email id [JMAP]     |
+   | email_id    |    string   | When       | EMAILID [RFC8474] or     |
+   |             |             | available  | JMAP Email id [JMAP]     |
    +-------------+-------------+------------+--------------------------+
 
                                   Table 3
 
-   Exporters SHOULD include received_at when the source system records
-   it.  The Date header field of the message is not a substitute: the
-   sender sets it, and it can be wrong or forged.  Clients sort and
-   search by the received date, so losing it changes how an account
-   looks after a move.
+   The "items" list is NOT intended to hold all kinds of properties for
+   items.  It's intended to hold "uid" and "filename" to allow importing
+   and synchronization.  When the UID value is inside the object as well
+   as in the folder.json listing (as will be the case for JSCalendar or
+   Note objects), it MUST be identical.
 
-   Exporters SHOULD include email_id when the source system assigns one.
-   Items with the same email_id in the same archive are copies of one
-   message, whether in one folder or several.  An importer that can keep
-   one message in several folders SHOULD import it once and place it in
-   each of them.  When email_id is absent, an importer MAY treat byte-
-   identical files as one message, but that is a guess: two distinct
-   messages can be byte-identical, and copies of one message can differ
-   if the server changed header fields when delivering the second copy.
+   There are many more fields that could describe exported objects,
+   including fields that are important for indexing or display listing
+   (like an email's subject line, a contact's name or a task's due
+   date).  All of these are stored within the object file, not in the
+   "items" list in the folder.json file.  Email poses three exceptions:
+   flags, received_at and email_id.  If exporting implementations find
+   there are additional values that are very useful in the "items" list
+   they MAY include those values, but this is discouraged especially for
+   object models that have their own approaches for extension fields.
+   Importers MUST NOT reject imported data that contains additional
+   fields in items objects, as additional unrecognized fields here are
+   considered safe to ignore.
 
-   In an incremental update, a folder can both have items added/removed
-   and be deleted in the time period elapsed, so it could have removed
-   messages and flags as well as be a tombstone.  A full archive or
-   snapshot SHOULD NOT include deleted folders with the deleted_at
-   value.
+   In an incremental update, a folder can have removed items and be
+   deleted itself in the time period elapsed, so the export could list
+   removed items and at the same time be a tombstone folder.  A full
+   archive or snapshot SHOULD NOT include deleted folders with the
+   deleted_at value.
 
    The folder.json format can be defined generally as follows.  Note
    that this covers folders containing tasks, notes or emails, so the
@@ -1329,6 +1361,38 @@ Table of Contents
    }
 
           Figure 6: A folder.json example with incremental changes
+
+6.3.  Data formats
+
+6.3.1.  Email
+
+   Each IMAP/JMAP folder is represented as subdirectory under "mail"
+   directory.  For example, the folder INBOX would be represented as
+   "mail/INBOX", and the folder "Archive/2024/2024-12" would be
+   represented as "mail/Archive/2024/2024-12".
+
+   Individual emails are exported in EML format.
+
+   The folder.json file contains additional properties for compatibility
+   with IMAP: allowed_keywords, last_uid, recent_uid etc.  In
+   folder.json lists including email items, email exporters MUST include
+   the "flags" value for each email archived as an EML file that has
+   flags.  The "flags" value MAY be omitted if empty.
+
+   Exporters SHOULD include received_at when the source system records
+   it.  The Date header field of the message is not a substitute: the
+   sender sets it, and it can be wrong or forged.  Clients sort and
+   search by the received date, so losing it changes how an account
+   looks after a move.
+
+   Exporters SHOULD include email_id when the source system assigns one.
+   Items with the same email_id in the same archive are copies of one
+   message, whether in one folder or several.  An importer that can keep
+   one message in several folders SHOULD import it once and link it into
+   each folder.  When email_id is absent, an importer MAY treat byte-
+   identical files as one message, but that is a guess: two distinct
+   messages can be byte-identical, and copies of one message can differ
+   if the server changed header fields when delivering the second copy.
 
 6.3.2.  Contacts
 
@@ -1694,7 +1758,7 @@ Table of Contents
       included if available.
 
    *  The @type property for one of these items MUST be "Event" or
-      "Task".  JSCalendar Groups are out of scope; see Section 6.3.8.
+      "Task".  JSCalendar Groups are out of scope; see Section 6.3.11.
 
    *  Recurrence rules SHOULD be fully exported, unless it's clear from
       the use case or user request that the destination for the data
@@ -2321,11 +2385,14 @@ Table of Contents
    The uid value here corresponds to the ID used in the calendarIds
    property of the individual event item.
 
-6.3.5.1.  Tasks
+6.3.6.  Tasks
 
-   Tasks are also defined by [JSCalendar] using the "Task" object type.
-   As with events, tasks MUST include the uid and updated fields to
-   support synchronization.
+   Tasks are exported into a top-level folder called "tasks" if they
+   come from source data collections that can only contain tasks.
+
+   Task objects are defined by [JSCalendar] using the "Task" object
+   type.  As with events, tasks MUST include the uid and updated fields
+   to support synchronization.
 
 {
   "$id": "https://id.schemas.pub/o/DTI/PDPArchive/task",
@@ -2620,7 +2687,7 @@ Table of Contents
 
                           Figure 18: Task example
 
-6.3.6.  Notes
+6.3.7.  Notes
 
    Notes are simple, free-form text or documents, typically attached to
    a task, contact, or event, or kept standalone (e.g. a personal
@@ -2710,9 +2777,9 @@ Table of Contents
    attempt a lossy conversion to plain text.
 
    A note that has attachments can reference them using links (see
-   Section 6.3.7).
+   Section 6.3.8).
 
-6.3.7.  Attachments
+6.3.8.  Attachments
 
    An attachment MAY be stored as a separate file with the filename used
    as the blobId, as opposed to inline or referenced externally.  This
@@ -2791,7 +2858,32 @@ Table of Contents
    "rel" is another value, the target or attachment MAY be included in
    the PDPArchive export.
 
-6.3.8.  Out of Scope
+6.3.9.  Additional top-level folders
+
+   In addition to the top-level folders "mail", "tasks" etc, other top-
+   level folders MAY be included in an export.  New top-level folders
+   are intended to be used by extensions to the standard.
+
+   TODO- IANA registry for additional top-level folder names
+
+6.3.10.  Mixed content folders
+
+   Mixed content folders MUST NOT be at the top level but inside a
+   "mixed" top-level folder.  A source that routinely combines tasks and
+   notes inside project folders might export all its data to directories
+   and files under the "mixed" top-level folder.  It is possible for the
+   source to export only one object type in a mixed folder.  For example
+   a folder containing only notes might appear in the "mixed" top-level
+   folder if the source would be capable of also including tasks; this
+   conveys that the next time this folder is exported it might have new
+   objects that aren't all the same type.
+
+   Interoperability may be challenging between systems that offer mixed
+   content folders and those that do not.  In particular, if PDPArchive
+   is extended, mixed folders might contain object types beyond what is
+   defined in this specification.
+
+6.3.11.  Out of Scope
 
    Groups as defined in JSCalendar are NOT part of this archive format.
    Groups in JSCalendar can combine events and tasks in a container.
@@ -3086,7 +3178,7 @@ Table of Contents
 
 6.5.3.  Synchronizing files and attachments
 
-   blobId values (see Section 6.3.7) SHOULD remain stable across
+   blobId values (see Section 6.3.8) SHOULD remain stable across
    repeated exports of the same underlying binary content, so that
    importers can recognize an attachment they have already synchronized
    and avoid re-transferring it.  This mirrors the uid stability
