@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T18:40:47.594526+00:00",
+  "timestamp": "2026-12-17T04:54:54.016375+00:00",
   "repo": "lisad/draft-happel-mailmaint-pdparchive",
   "labels": [
     {
@@ -1169,24 +1169,26 @@
       "id": "PR_kwDOQr7OuM8AAAABWMCpzA",
       "title": "Adds more clarity about top-level folders and how extensibility should work",
       "url": "https://github.com/lisad/draft-happel-mailmaint-pdparchive/pull/38",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "lisad",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "our intent with top-level folders is that they contain an easy way to see what kind of data might be included in an export.  \"mixed\" data folders must therefore be an exception.\n\nWe've also talked about what is in the \"items\" list in folders.json recently which inspired me to be more clear about what that is intended to contain ( just enough to synch and interoperate!) and what the extension model is there.",
       "createdAt": "2026-12-11T22:13:53Z",
-      "updatedAt": "2026-12-15T18:37:29Z",
+      "updatedAt": "2026-12-16T23:28:28Z",
       "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "baseRefName": "main",
       "baseRefOid": "eab8039b2822b13853a914034fad6844eea447bc",
       "headRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "headRefName": "top-level-folders",
       "headRefOid": "950ed6c83bc6516da9566883231bc879d1bcf3d6",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-16T23:28:27Z",
+      "mergedAt": "2026-12-16T23:28:27Z",
+      "mergedBy": "lisad",
+      "mergeCommit": {
+        "oid": "a68f8019f112cb22d65dcf474483b27692849eea"
+      },
       "comments": [
         {
           "author": "jcoffey-dev",
@@ -1316,6 +1318,26 @@
               "updatedAt": "2026-12-15T18:37:29Z"
             }
           ]
+        },
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABfGmImQ",
+          "commit": {
+            "abbreviatedOid": "950ed6c"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-16T23:28:22Z",
+          "updatedAt": "2026-12-16T23:28:22Z",
+          "comments": [
+            {
+              "originalPosition": 11,
+              "body": "marking sieve as reserved also sounds good to me ",
+              "createdAt": "2026-12-16T23:28:22Z",
+              "updatedAt": "2026-12-16T23:28:22Z"
+            }
+          ]
         }
       ]
     },
@@ -1359,7 +1381,7 @@
       "labels": [],
       "body": "Follows up Alexey's question on #38 (line 576): the text lost the UID-to-MODSEQ map in the March restructure (a4dfa7c), but the schema still had it.\n\n- The items table gets an optional `modseq`, next to `received_at` and `email_id`.\n- New paragraph: exporters SHOULD include it when the folder has CONDSTORE; if any item in a folder has `modseq`, every item MUST.\n- Schema: `modseq` on each item, the old top-level `modseqs` map removed, and an if/then that enforces the any-means-all rule.\n- examples/folder.json: each item now has a `modseq`.\n\nThis is based on main, so it touches the same items table that #38 rewrites. Whichever merges second needs a small rebase; I'm happy to do it on this side.\n\n`validate_examples.py`: 18 passed. The draft renders with the same warnings as main.\n",
       "createdAt": "2026-12-15T18:36:08Z",
-      "updatedAt": "2026-12-15T18:36:08Z",
+      "updatedAt": "2026-12-17T04:18:14Z",
       "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "baseRefName": "main",
       "baseRefOid": "eab8039b2822b13853a914034fad6844eea447bc",
@@ -1371,7 +1393,34 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABfBqgVg",
+          "commit": {
+            "abbreviatedOid": "279b17c"
+          },
+          "author": "aamelnikov",
+          "authorAssociation": "NONE",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T17:55:10Z",
+          "updatedAt": "2026-12-16T17:55:10Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABfGmikg",
+          "commit": {
+            "abbreviatedOid": "279b17c"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T23:29:02Z",
+          "updatedAt": "2026-12-16T23:29:02Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 41,
@@ -1385,7 +1434,7 @@
       "labels": [],
       "body": "A leftover from the March restructure (a4dfa7c), found next to the `modseqs` one in #40.\n\nBefore that change the folder schema had a `uids` list and a `flags` map from UID to flags. The restructure replaced both with `items`, where each entry carries its own `flags`, and removed `uids`, but the `flags` map stayed. The text no longer describes it and no example uses it, so this takes it out of the schema.\n\nWith this and #40, every property in the folder schema matches a row in the folder.json table.\n\nSchema only. `validate_examples.py`: 18 passed. Merges cleanly with #38 and #40.\n",
       "createdAt": "2026-12-15T18:38:31Z",
-      "updatedAt": "2026-12-15T18:38:31Z",
+      "updatedAt": "2026-12-16T23:30:36Z",
       "baseRepository": "lisad/draft-happel-mailmaint-pdparchive",
       "baseRefName": "main",
       "baseRefOid": "eab8039b2822b13853a914034fad6844eea447bc",
@@ -1397,7 +1446,34 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABfBokxA",
+          "commit": {
+            "abbreviatedOid": "91428bf"
+          },
+          "author": "aamelnikov",
+          "authorAssociation": "NONE",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T17:53:24Z",
+          "updatedAt": "2026-12-16T17:53:24Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOQr7OuM8AAAABfGnhJg",
+          "commit": {
+            "abbreviatedOid": "91428bf"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T23:30:36Z",
+          "updatedAt": "2026-12-16T23:30:36Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
